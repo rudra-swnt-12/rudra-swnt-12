@@ -14,6 +14,11 @@ CATEGORIES = (
     ("Backend & Infra:", ("fastapi", "docker", "apachekafka", "postgresql", "milvus", "nvidia")),
     ("Development:", ("nextdotjs", "react", "tailwindcss", "git", "github")),
 )
+MOBILE_CATEGORIES = (
+    ("Languages:", ("python", "cplusplus", "typescript")),
+    ("AI / ML:", ("pytorch", "opencv", "langgraph", "modelcontextprotocol")),
+    ("Engineering:", ("fastapi", "docker", "apachekafka")),
+)
 TECHNOLOGIES = {**BADGES, "typescript": ("TypeScript", "typescript")}
 WIDTHS = {"narrow": 308, "wide": WIDTH, "aligned": WIDE_CONTRIBUTION_WIDTH,
           "extended": EXTENDED_CONTRIBUTION_WIDTH}
@@ -26,9 +31,9 @@ BADGE_TEXT_X = 24
 BADGE_RIGHT_PAD = 6
 
 
-def description():
+def description(categories=CATEGORIES):
     return "; ".join(f"{label} " + ", ".join(TECHNOLOGIES[key][0] for key in keys)
-                     for label, keys in CATEGORIES)
+                     for label, keys in categories)
 
 
 def placements(width, font, label_font):
@@ -54,11 +59,47 @@ def placements(width, font, label_font):
     return y - ROW_GAP, labels, badges
 
 
+def mobile_toolkit(width, font, label_font, theme, palette, assets):
+    labels = []
+    entries = []
+    y = 0
+    for category, keys in MOBILE_CATEGORIES:
+        labels.append((category, y + 15))
+        y += 22
+        x = 0
+        for key in keys:
+            name, icon = TECHNOLOGIES[key]
+            item_width = 20 + ceil(text_width(font, name, BADGE_TEXT_SIZE))
+            if x and x + item_width > width:
+                x = 0
+                y += 21
+            entries.append((name, icon, x, y))
+            x += item_width + 9
+        y += 26
+
+    svg = SVG(y - 10, theme, label_font, "Technical Stack", description(MOBILE_CATEGORIES), width=width)
+    for label, baseline in labels:
+        svg.label(0, baseline, label, LABEL_SIZE, weight=500)
+    svg.font = font
+    for label, icon, x, y in entries:
+        draw_icon(svg, ElementTree.parse(assets / f"icons/{icon}.svg").getroot(),
+                  palette, x=x, y=y + 1)
+        svg.label(x + 20, y + 13, label, BADGE_TEXT_SIZE)
+    return svg.finish()
+
+
 def main():
     assets = ROOT / "assets"
     font = Typeface(assets / "fonts/FiraCode.ttf")
     label_font = Typeface(assets / "fonts/space-grotesk/SpaceGrotesk.ttf", weights=(500,))
     for variant, width in WIDTHS.items():
+        if variant == "narrow":
+            for name, theme in THEMES.items():
+                (assets / f"toolkit-{name}-{variant}.svg").write_text(
+                    mobile_toolkit(width, font, label_font, theme, PALETTES[name], assets),
+                    encoding="utf-8",
+                )
+            continue
         height, labels, badges = placements(width, font, label_font)
         for name, theme in THEMES.items():
             palette = PALETTES[name]

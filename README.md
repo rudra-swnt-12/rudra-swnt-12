@@ -25,7 +25,7 @@
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/socials-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/socials-light.svg"><img alt="Socials" src="./assets/headings/socials-dark.svg" height="32"></picture>
 
 <p>
-<a href="https://www.linkedin.com/in/rudra-sawant-ba4031325/"><img src="./assets/icons/linkedin-legacy.svg" width="28" height="28" alt="LinkedIn"></a> &nbsp;&nbsp; <a href="mailto:rudrasawnt12@gmail.com"><img src="./assets/icons/gmail.svg" width="28" height="28" alt="Email"></a> &nbsp;&nbsp; <a href="https://www.instagram.com/rudra.swnt28/"><img src="./assets/icons/instagram.svg" width="28" height="28" alt="Instagram"></a> &nbsp;&nbsp; <a href="https://x.com/rudra_vs28"><img src="./assets/icons/x.svg" width="28" height="28" alt="X"></a> &nbsp;&nbsp; <a href="https://pin.it/76VR9QjM3"><img src="./assets/icons/pinterest.svg" width="28" height="28" alt="Pinterest"></a> &nbsp;&nbsp; <a href="https://www.reddit.com/u/RandomNo_Buddy_8041/"><img src="./assets/icons/reddit.svg" width="28" height="28" alt="Reddit"></a>
+<a href="https://rudra-portfolio-eight-mu.vercel.app/"><img src="./assets/icons/portfolio-link.svg" width="28" height="28" alt="Portfolio Website"></a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/rudra-sawant-ba4031325/"><img src="./assets/icons/linkedin-legacy.svg" width="28" height="28" alt="LinkedIn"></a> &nbsp;&nbsp; <a href="mailto:rudrasawnt12@gmail.com"><img src="./assets/icons/gmail.svg" width="28" height="28" alt="Email"></a> &nbsp;&nbsp; <a href="https://www.instagram.com/rudra.swnt28/"><img src="./assets/icons/instagram.svg" width="28" height="28" alt="Instagram"></a> &nbsp;&nbsp; <a href="https://x.com/rudra_vs28"><img src="./assets/icons/x.svg" width="28" height="28" alt="X"></a> &nbsp;&nbsp; <a href="https://pin.it/76VR9QjM3"><img src="./assets/icons/pinterest.svg" width="28" height="28" alt="Pinterest"></a> &nbsp;&nbsp; <a href="https://www.reddit.com/u/RandomNo_Buddy_8041/"><img src="./assets/icons/reddit.svg" width="28" height="28" alt="Reddit"></a>
 </p>
 
 <br>
@@ -40,7 +40,7 @@
   <source media="(max-width: 580px) and (prefers-color-scheme: light)" srcset="./assets/toolkit-light-narrow.svg">
   <source media="(max-width: 580px)" srcset="./assets/toolkit-dark-narrow.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-light-wide.svg">
-  <img src="./assets/toolkit-dark-wide.svg" alt="Languages: Python, C++, TypeScript; AI / ML: PyTorch, TensorFlow, scikit-learn, OpenCV, LangGraph, MCP; Backend &amp; Infra: FastAPI, Docker, Apache Kafka, PostgreSQL, Milvus, NVIDIA Triton; Development: Next.js, React, Tailwind CSS, Git, GitHub">
+  <img src="./assets/toolkit-dark-wide.svg" alt="Technical Stack overview">
 </picture>
 
 <br>
