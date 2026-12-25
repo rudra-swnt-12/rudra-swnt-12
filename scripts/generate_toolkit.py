@@ -65,19 +65,22 @@ def mobile_toolkit(width, font, label_font, theme, palette, assets):
     y = 0
     for category, keys in MOBILE_CATEGORIES:
         labels.append((category, y + 15))
-        y += 22
+        y += 26
+        items = [(name, icon, 20 + ceil(text_width(font, name, BADGE_TEXT_SIZE)))
+                 for name, icon in (TECHNOLOGIES[key] for key in keys)]
+        # Use up to 3 px more space without wrapping a group that already fits.
+        gap = min(12, max(9, (width - sum(item[2] for item in items)) // (len(items) - 1)))
         x = 0
-        for key in keys:
-            name, icon = TECHNOLOGIES[key]
-            item_width = 20 + ceil(text_width(font, name, BADGE_TEXT_SIZE))
+        for name, icon, item_width in items:
             if x and x + item_width > width:
                 x = 0
                 y += 21
             entries.append((name, icon, x, y))
-            x += item_width + 9
-        y += 26
+            x += item_width + gap
+        y += 30
 
-    svg = SVG(y - 10, theme, label_font, "Technical Stack", description(MOBILE_CATEGORIES), width=width)
+    # Remove the final category gap so the space before Statistics stays unchanged.
+    svg = SVG(y - 14, theme, label_font, "Technical Stack", description(MOBILE_CATEGORIES), width=width)
     for label, baseline in labels:
         svg.label(0, baseline, label, LABEL_SIZE, weight=500)
     svg.font = font
