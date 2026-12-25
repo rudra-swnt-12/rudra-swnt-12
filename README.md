@@ -7,9 +7,7 @@
 </picture>
 </p>
 
-<br>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/about-me-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/about-me-light.svg"><img alt="About Me" src="./assets/headings/about-me-dark.svg" height="32"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/about-me-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/about-me-light.svg"><img alt="About Me" src="./assets/headings/about-me-dark.svg"></picture>
 
 <p>
 <picture>
@@ -24,17 +22,13 @@
 </picture>
 </p>
 
-<br>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/socials-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/socials-light.svg"><img alt="Socials" src="./assets/headings/socials-dark.svg" height="32"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/socials-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/socials-light.svg"><img alt="Socials" src="./assets/headings/socials-dark.svg"></picture>
 
 <p>
 <a href="https://rudra-portfolio-eight-mu.vercel.app/"><img src="./assets/icons/portfolio-link.svg" width="28" height="28" alt="Portfolio Website"></a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/rudra-sawant-ba4031325/"><img src="./assets/icons/linkedin-legacy.svg" width="28" height="28" alt="LinkedIn"></a> &nbsp;&nbsp; <a href="mailto:rudrasawnt12@gmail.com"><img src="./assets/icons/gmail.svg" width="28" height="28" alt="Email"></a> &nbsp;&nbsp; <a href="https://www.instagram.com/rudra.swnt28/"><img src="./assets/icons/instagram.svg" width="28" height="28" alt="Instagram"></a> &nbsp;&nbsp; <a href="https://x.com/rudra_vs28"><img src="./assets/icons/x.svg" width="28" height="28" alt="X"></a> &nbsp;&nbsp; <a href="https://pin.it/76VR9QjM3"><img src="./assets/icons/pinterest.svg" width="28" height="28" alt="Pinterest"></a> &nbsp;&nbsp; <a href="https://www.reddit.com/u/RandomNo_Buddy_8041/"><img src="./assets/icons/reddit.svg" width="28" height="28" alt="Reddit"></a>
 </p>
 
-<br>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/technical-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/technical-stack-light.svg"><img alt="Technical Stack" src="./assets/headings/technical-stack-dark.svg" height="32"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/technical-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/technical-stack-light.svg"><img alt="Technical Stack" src="./assets/headings/technical-stack-dark.svg"></picture>
 
 <p>
 <picture>
@@ -49,9 +43,7 @@
 </picture>
 </p>
 
-<br>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/github-statistics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/github-statistics-light.svg"><img alt="GitHub Statistics" src="./assets/headings/github-statistics-dark.svg" height="32"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/github-statistics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/github-statistics-light.svg"><img alt="GitHub Statistics" src="./assets/headings/github-statistics-dark.svg"></picture>
 
 <p>
 <picture>
@@ -65,9 +57,7 @@
 </picture>
 </p>
 
-<br>
-
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/contribution-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/contribution-activity-light.svg"><img alt="Contribution Activity" src="./assets/headings/contribution-activity-dark.svg" height="32"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/contribution-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/contribution-activity-light.svg"><img alt="Contribution Activity" src="./assets/headings/contribution-activity-dark.svg"></picture>
 
 <picture>
   <source media="(min-width: 1260px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-extended-dark.svg">

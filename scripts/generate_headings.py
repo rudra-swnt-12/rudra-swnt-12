@@ -3,6 +3,9 @@ from math import ceil
 
 from generate_profile import ROOT, SVG, THEMES, Typeface
 
+# GitHub’s native layout plus this optical inset gives an approximately 64 px gap.
+SECTION_INSET = 27
+
 HEADINGS = {
     "about-me": "About Me",
     "socials": "Socials",
@@ -20,8 +23,8 @@ def main():
     for slug, text in HEADINGS.items():
         width = ceil(sum(font.glyph(char, 600)[2] for char in text) * size / font.units) + 2
         for name, theme in THEMES.items():
-            svg = SVG(32, theme, font, text, "", width=width)
-            svg.label(0, 24, text, size, weight=600)
+            svg = SVG(32 + SECTION_INSET, theme, font, text, "", width=width)
+            svg.label(0, 24 + SECTION_INSET, text, size, weight=600)
             (out / f"{slug}-{name}.svg").write_text(svg.finish(), encoding="utf-8")
 
 
