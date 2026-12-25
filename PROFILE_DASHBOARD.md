@@ -1,8 +1,8 @@
 # Profile dashboard
 
-The README keeps the original introduction. Its three custom visual components are
-generated as portable SVGs with embedded Fira Code glyph outlines. There are dark
-and light variants, plus six native GitHub expandable skill sections.
+The README keeps the original introduction. The technology stack and social links use native Markdown and local SVG icons.
+The statistics and contribution calendar use separate transparent SVGs with
+Fira Code glyph outlines and dark and light variants.
 
 ## Update
 
@@ -40,27 +40,21 @@ cards are the authoritative values.
 
 ## Customize
 
-Edit `config/stack.json` to adjust technologies. Cards use the shared theme and
-geometry in `scripts/generate_profile.py`. The original banner and typing greeting
-still use their pre-existing third-party URLs. Our dashboard cards don't.
+Edit the technology rows and social links in `README.md`. Static icons are in
+`assets/icons/`. The renderer updates only the four themed metric SVGs. The
+original typing greeting uses its existing image URL.
 
 ## Attributions
 
-Fira Code is licensed under the SIL Open Font License (see
-`assets/fonts/OFL.txt`). Technology icon paths are from [Simple Icons](https://simpleicons.org/)
-(see `config/simple-icons-license.txt`); product marks remain subject to their
-respective trademark terms. Generic letter labels are used when exact brand
-artwork was not available.
+Fira Code is licensed under the SIL Open Font License (see `assets/fonts/OFL.txt`).
+Most brand paths are from [Simple Icons](https://simpleicons.org/) (see
+`config/simple-icons-license.txt`). The Matplotlib icon is from
+[Devicon](https://devicon.dev/) under the MIT license (see `config/devicon-license.txt`).
+PostgreSQL's icon labels the PostgreSQL and pgvector group. NVIDIA's icon
+identifies Triton Inference Server. Brand marks remain subject to their respective
+trademark terms.
 
 ## Preview and deployment notes
-
-The stack is a curated subset of the technologies listed in the original README;
-please review it for current accuracy. The Matplotlib icon is from Devicon under the MIT license (see `config/devicon-license.txt`).
-The checked-in cards initially show placeholders rather than sample metrics.
-The live API query and the Actions token's access must be verified with a successful
-run. API results reflect the token's visibility and GitHub's contribution rules;
-the repository count is not a complete all-time count. The cards use UTC and
-streaks are bounded by the 365-day window.
 
 A push to the preview branch runs this workflow and may create a follow-up commit
 on that branch. Scheduled and manual runs require the workflow to exist on the

@@ -1,8 +1,6 @@
-![](https://i.imgur.com/waxVImv.png)
-
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&pause=1000&color=F7931E&width=438&height=55&lines=%CA%9C%E1%B4%87%CA%9F%CA%9F%E1%B4%8F%2C+%C9%AA'%E1%B4%8D+%CA%80%E1%B4%9C%E1%B4%85%CA%80%E1%B4%80+s%E1%B4%80%E1%B4%A1%E1%B4%80%C9%B4%E1%B4%9B)](https://git.io/typing-svg)
 
-# 💫 ᴀʙᴏᴜᴛ ᴍᴇ:
+## About me
 🔭 ɪ’ᴍ ᴄᴜʀʀᴇɴᴛʟʏ ʙᴜɪʟᴅɪɴɢ ɪɴᴛᴇʟʟɪɢᴇɴᴛ sʏsᴛᴇᴍs ᴀɴᴅ ʀᴇsᴇᴀʀᴄʜ-ᴅʀɪᴠᴇɴ ᴀɪ sᴏʟᴜᴛɪᴏɴs. <br>
 👯 ɪ’ᴍ ʟᴏᴏᴋɪɴɢ ᴛᴏ ᴄᴏʟʟᴀʙᴏʀᴀᴛᴇ ᴏɴ ᴀɪ/ᴍʟ ʀᴇsᴇᴀʀᴄʜ, ᴀɢᴇɴᴛɪᴄ ᴀɪ, ᴀɴᴅ ᴏᴘᴇɴ-sᴏᴜʀᴄᴇ sʏsᴛᴇᴍs. <br>
 🤝 ɪ’ᴍ ʟᴏᴏᴋɪɴɢ ғᴏʀ ᴏᴘᴘᴏʀᴛᴜɴɪᴛɪᴇs ɪɴ ᴀɪ/ᴍʟ ᴇɴɢɪɴᴇᴇʀɪɴɢ ᴀɴᴅ ᴀᴘᴘʟɪᴇᴅ ʀᴇsᴇᴀʀᴄʜ. <br>
@@ -10,98 +8,44 @@
 💬 ᴀsᴋ ᴍᴇ ᴀʙᴏᴜᴛ ᴍᴀᴄʜɪɴᴇ ʟᴇᴀʀɴɪɴɢ, ᴅᴇᴇᴘ ʟᴇᴀʀɴɪɴɢ, ɢᴇɴᴇʀᴀᴛɪᴠᴇ ᴀɪ, ᴀɢᴇɴᴛɪᴄ ᴀɪ, ᴀɴᴅ sʏsᴛᴇᴍ ᴅᴇsɪɢɴ. <br>
 ⚡ ғᴜɴ ғᴀᴄᴛ: ɪ’ᴠᴇ ᴘʟᴀʏᴇᴅ ɢᴜɪᴛᴀʀ ᴀᴛ ᴇᴠᴇɴᴛs. <br>
 
-## 🌐 sᴏᴄɪᴀʟs:
+<p>
+<a href="https://www.linkedin.com/in/rudra-sawant-ba4031325/"><img src="./assets/icons/linkedin-legacy.svg" width="24" height="24" alt="LinkedIn"></a> &nbsp; <a href="mailto:rudrasawnt12@gmail.com"><img src="./assets/icons/gmail.svg" width="24" height="24" alt="Email"></a> &nbsp; <a href="https://www.instagram.com/rudra.swnt28/"><img src="./assets/icons/instagram.svg" width="24" height="24" alt="Instagram"></a> &nbsp; <a href="https://x.com/rudra_vs28"><img src="./assets/icons/x.svg" width="24" height="24" alt="X"></a> &nbsp; <a href="https://pin.it/76VR9QjM3"><img src="./assets/icons/pinterest.svg" width="24" height="24" alt="Pinterest"></a> &nbsp; <a href="https://www.reddit.com/u/RandomNo_Buddy_8041/"><img src="./assets/icons/reddit.svg" width="24" height="24" alt="Reddit"></a>
+</p>
 
-[LinkedIn](https://www.linkedin.com/in/rudra-sawant-ba4031325/) · [Email](mailto:rudrasawnt12@gmail.com) · [Instagram](https://www.instagram.com/rudra.swnt28/) · [X](https://x.com/rudra_vs28) · [Pinterest](https://pin.it/76VR9QjM3) · [Reddit](https://www.reddit.com/u/RandomNo_Buddy_8041/)
+## Technical stack
 
-## 💻 ᴛᴇᴄʜ sᴛᴀᴄᴋ:
+**Languages & scripting**<br>
+<img src="./assets/icons/python.svg" width="16" height="16" alt="">&#8288;&nbsp;Python &nbsp;·&nbsp; <img src="./assets/icons/cplusplus.svg" width="16" height="16" alt="">&#8288;&nbsp;C++ &nbsp;·&nbsp; <img src="./assets/icons/gnubash.svg" width="16" height="16" alt="">&#8288;&nbsp;Bash &nbsp;·&nbsp; <img src="./assets/icons/markdown.svg" width="16" height="16" alt="">&#8288;&nbsp;Markdown
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
-  <img alt="Technical stack overview: languages, machine learning, data science, MLOps, backend and development tools." src="./assets/stack-dark.svg" width="900">
-</picture>
+**Machine learning**<br>
+<img src="./assets/icons/pytorch.svg" width="16" height="16" alt="">&#8288;&nbsp;PyTorch &nbsp;·&nbsp; <img src="./assets/icons/tensorflow.svg" width="16" height="16" alt="">&#8288;&nbsp;TensorFlow &nbsp;·&nbsp; <img src="./assets/icons/scikitlearn.svg" width="16" height="16" alt="">&#8288;&nbsp;scikit-learn &nbsp;·&nbsp; <img src="./assets/icons/opencv.svg" width="16" height="16" alt="">&#8288;&nbsp;OpenCV &nbsp;·&nbsp; <img src="./assets/icons/numpy.svg" width="16" height="16" alt="">&#8288;&nbsp;NumPy &nbsp;·&nbsp; <img src="./assets/icons/pandas.svg" width="16" height="16" alt="">&#8288;&nbsp;Pandas &nbsp;·&nbsp; <img src="./assets/icons/keras.svg" width="16" height="16" alt="">&#8288;&nbsp;Keras &nbsp;·&nbsp; <img src="./assets/icons/scipy.svg" width="16" height="16" alt="">&#8288;&nbsp;SciPy &nbsp;·&nbsp; <img src="./assets/icons/matplotlib.svg" width="16" height="16" alt="">&#8288;&nbsp;Matplotlib &nbsp;·&nbsp; <img src="./assets/icons/plotly.svg" width="16" height="16" alt="">&#8288;&nbsp;Plotly
 
-<details>
-<summary><b>Languages</b></summary>
+**Agents**<br>
+<img src="./assets/icons/langgraph.svg" width="16" height="16" alt="">&#8288;&nbsp;LangGraph &nbsp;·&nbsp; <img src="./assets/icons/modelcontextprotocol.svg" width="16" height="16" alt="">&#8288;&nbsp;MCP
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-languages-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-languages-light.svg">
-  <img alt="Python, C++, Bash, Markdown" src="./assets/stack-languages-dark.svg" width="900">
-</picture>
+**APIs & data**<br>
+<img src="./assets/icons/fastapi.svg" width="16" height="16" alt="">&#8288;&nbsp;FastAPI &nbsp;·&nbsp; <img src="./assets/icons/flask.svg" width="16" height="16" alt="">&#8288;&nbsp;Flask &nbsp;·&nbsp; <img src="./assets/icons/postgresql.svg" width="16" height="16" alt="">&#8288;&nbsp;PostgreSQL&nbsp;/&nbsp;pgvector &nbsp;·&nbsp; <img src="./assets/icons/milvus.svg" width="16" height="16" alt="">&#8288;&nbsp;Milvus &nbsp;·&nbsp; <img src="./assets/icons/sqlite.svg" width="16" height="16" alt="">&#8288;&nbsp;SQLite &nbsp;·&nbsp; <img src="./assets/icons/mongodb.svg" width="16" height="16" alt="">&#8288;&nbsp;MongoDB
 
-</details>
+**Infrastructure**<br>
+<img src="./assets/icons/docker.svg" width="16" height="16" alt="">&#8288;&nbsp;Docker &nbsp;·&nbsp; <img src="./assets/icons/kubernetes.svg" width="16" height="16" alt="">&#8288;&nbsp;Kubernetes &nbsp;·&nbsp; <img src="./assets/icons/apachekafka.svg" width="16" height="16" alt="">&#8288;&nbsp;Apache&nbsp;Kafka &nbsp;·&nbsp; <img src="./assets/icons/nvidia.svg" width="16" height="16" alt="">&#8288;&nbsp;NVIDIA&nbsp;Triton &nbsp;·&nbsp; <img src="./assets/icons/mlflow.svg" width="16" height="16" alt="">&#8288;&nbsp;MLflow &nbsp;·&nbsp; <img src="./assets/icons/githubactions.svg" width="16" height="16" alt="">&#8288;&nbsp;GitHub&nbsp;Actions
 
-<details>
-<summary><b>AI / Machine Learning</b></summary>
+**Web & tooling**<br>
+<img src="./assets/icons/nextdotjs.svg" width="16" height="16" alt="">&#8288;&nbsp;Next.js &nbsp;·&nbsp; <img src="./assets/icons/react.svg" width="16" height="16" alt="">&#8288;&nbsp;React &nbsp;·&nbsp; <img src="./assets/icons/tailwindcss.svg" width="16" height="16" alt="">&#8288;&nbsp;Tailwind&nbsp;CSS &nbsp;·&nbsp; <img src="./assets/icons/git.svg" width="16" height="16" alt="">&#8288;&nbsp;Git &nbsp;·&nbsp; <img src="./assets/icons/github.svg" width="16" height="16" alt="">&#8288;&nbsp;GitHub
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-machine-learning-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-machine-learning-light.svg">
-  <img alt="PyTorch, TensorFlow, scikit-learn, OpenCV, NumPy, Pandas" src="./assets/stack-machine-learning-dark.svg" width="900">
-</picture>
-
-</details>
-
-<details>
-<summary><b>AI / Data Science</b></summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-agentic-ai-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-agentic-ai-light.svg">
-  <img alt="Keras, SciPy, Matplotlib, Plotly" src="./assets/stack-agentic-ai-dark.svg" width="900">
-</picture>
-
-</details>
-
-<details>
-<summary><b>MLOps / Infrastructure</b></summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-mlops-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-mlops-light.svg">
-  <img alt="Docker, MLflow, GitHub Actions, Kubernetes" src="./assets/stack-mlops-dark.svg" width="900">
-</picture>
-
-</details>
-
-<details>
-<summary><b>Backend / Data</b></summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-backend-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-backend-light.svg">
-  <img alt="FastAPI, Flask, SQLite, MongoDB" src="./assets/stack-backend-dark.svg" width="900">
-</picture>
-
-</details>
-
-<details>
-<summary><b>Development Tools</b></summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-development-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-development-light.svg">
-  <img alt="React, Tailwind CSS, Git, GitHub" src="./assets/stack-development-dark.svg" width="900">
-</picture>
-
-</details>
-
-## 📊 ɢɪᴛʜᴜʙ sᴛᴀᴛs:
+## GitHub statistics
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
-  <img alt="GitHub public-view statistics and language distribution. Generated from the GitHub API." src="./assets/stats-dark.svg" width="900">
+  <img src="./assets/stats-dark.svg" alt="GitHub activity totals and language distribution for owned public non-fork repositories" width="600">
 </picture>
 
-## 📈 ᴄᴏɴᴛʀɪʙᴜᴛɪᴏɴ ᴀᴄᴛɪᴠɪᴛʏ:
+## Contribution activity
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg">
-  <img alt="Rolling 365-day contribution calendar, total contributions, streaks and active days." src="./assets/contributions-dark.svg" width="900">
+  <img src="./assets/contributions-dark.svg" alt="Rolling 365-day GitHub contribution calendar with totals, current and longest streaks, and active days" width="600">
 </picture>
 
 [View contribution activity on GitHub](https://github.com/rudra-swnt-12?tab=overview)

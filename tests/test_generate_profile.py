@@ -100,10 +100,10 @@ class TestRendering(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 output=Path(tmp)
                 files=gp.render_assets(snap,output,font)
-                self.assertEqual(len(files),18)
+                self.assertEqual(len(files),4)
                 for path in files:
                     svg=ElementTree.parse(path).getroot()
-                    self.assertEqual(svg.attrib["width"], "900")
+                    self.assertEqual(svg.attrib["width"], "600")
                     ids={n.get("id") for n in svg.iter() if n.get("id")}
                     for node in svg.iter():
                         link=node.get("{http://www.w3.org/1999/xlink}href")
@@ -164,3 +164,23 @@ class TestLiveFailureSafety(unittest.TestCase):
         with patch.object(gp, 'urlopen', return_value=response):
             with self.assertRaisesRegex(RuntimeError, 'GraphQL returned errors'):
                 gp.github_query('test-only', 'query', {})
+
+
+class TestConsoleLayout(unittest.TestCase):
+    def test_heatmap_preserves_day_order_and_intensity_across_bands(self):
+        snapshot = gp.demo_snapshot(date(2026, 12, 25))
+        font = gp.Typeface(ROOT / 'assets/fonts/FiraCode.ttf')
+        for theme in gp.THEMES.values():
+            svg = ElementTree.fromstring(gp.graph_card(theme, font, snapshot))
+            rectangles = svg.findall('{http://www.w3.org/2000/svg}rect')
+            days, legend = rectangles[:365], rectangles[365:]
+            self.assertEqual(len(legend), 5)
+            self.assertEqual([cell.get('fill') for cell in legend], theme['levels'])
+            self.assertEqual(
+                [cell.get('fill') for cell in days],
+                [theme['levels'][snapshot.levels[day]] for day in gp.date_range(snapshot.start, snapshot.end)],
+            )
+            self.assertEqual(sum(cell.get('stroke') is not None for cell in days), 1)
+            self.assertIsNotNone(days[-1].get('stroke'))
+            self.assertTrue(any(int(cell.get('y')) >= 260 for cell in days))
+            self.assertTrue(all(float(cell.get('x')) + int(cell.get('width')) <= 600 for cell in days))

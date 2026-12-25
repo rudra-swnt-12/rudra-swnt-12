@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import os
 import random
 import tempfile
@@ -27,19 +26,17 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
-WIDTH = 900
+WIDTH = 600
 ONE_DAY = timedelta(days=1)
 THEMES = {
     "dark": {
-        "bg": "#0D1117", "panel": "#161B22", "panel2": "#1C2128",
-        "border": "#30363D", "text": "#E6EDF3", "muted": "#9DA7B3",
-        "accent": "#F7931E", "accent_bg": "#2B2015",
+        "border": "#30363D", "text": "#E6EDF3", "muted": "#8B949E",
+        "accent": "#F7931E",
         "levels": ["#21262D", "#633C19", "#A85B13", "#D97706", "#F7931E"],
     },
     "light": {
-        "bg": "#FFFFFF", "panel": "#F6F8FA", "panel2": "#EAEEF2",
         "border": "#D0D7DE", "text": "#24292F", "muted": "#57606A",
-        "accent": "#A94F00", "accent_bg": "#FFF0DB",
+        "accent": "#A94F00",
         "levels": ["#EAEFF4", "#FBE1B7", "#F5B968", "#E58220", "#B35A08"],
     },
 }
@@ -289,7 +286,6 @@ class SVG:
         self.title, self.desc = title, desc
         self.elements: list[str] = []
         self.defs: dict[str, str] = {}
-        self.rect(1, 1, WIDTH - 2, height - 2, theme["bg"], 14, theme["border"])
 
     def add(self, content: str):
         self.elements.append(content)
@@ -320,27 +316,6 @@ class SVG:
             advance += glyph_width
         self.add(f'<g fill="{color or self.theme["text"]}" transform="translate({x:.3f} {y:.3f}) scale({scale:.6f} {-scale:.6f})">{"".join(parts)}</g>')
 
-    def logo(self, x, y, size, name, icon, icons, color=None):
-        color = color or self.theme["accent"]
-        if icon == "matplotlib":
-            svg = (ROOT / "config/matplotlib.svg").read_text(encoding="utf-8")
-            self.add(svg.replace("<svg ", f'<svg x="{x}" y="{y}" width="{size}" height="{size}" ', 1))
-        elif icon in icons:
-            self.add(f'<path d="{icons[icon]}" transform="translate({x} {y}) scale({size/24:.6f})" fill="{color}"/>')
-        else:
-            letter = {"SQL":"DB","LangGraph":"LG","LlamaIndex":"LI","RAG":"R","pgvector":"PG"}.get(name, name[:2].upper())
-            self.rect(x, y, size, size, "none", 4, color)
-            self.label(x + size/2, y + size*.72, letter, size*.58, color, 600, "center")
-
-    def heading(self, name: str, subtitle: str, tag: str | None = None):
-        t = self.theme
-        self.rect(24, 23, 4, 38, t["accent"], 2)
-        self.label(39, 39, name, 22, t["accent"], 600)
-        self.label(40, 57, subtitle, 12, t["muted"])
-        if tag:
-            self.label(WIDTH - 26, 41, tag, 11, t["muted"], 600, "right")
-        self.line(24, 74, WIDTH - 24, 74)
-
     def finish(self) -> str:
         defs = "".join(f'<path id="{key}" d="{val}"/>' for key, val in sorted(self.defs.items()))
         return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
@@ -348,47 +323,6 @@ class SVG:
                 f'role="img" aria-labelledby="title desc"><title id="title">{escape(self.title)}</title>'
                 f'<desc id="desc">{escape(self.desc)}</desc><defs>{defs}</defs>'
                 + "".join(self.elements) + "</svg>\n")
-
-
-def tech_overview(theme, font, groups, icons) -> str:
-    s = SVG(310, theme, font, "Technical stack", "; ".join(
-        g["name"] + ": " + ", ".join(i[0] for i in g["items"]) for g in groups))
-    s.heading("TECHNICAL STACK", "Core technologies across AI and software engineering",
-              "6 CATEGORIES")
-    for i, g in enumerate(groups):
-        x = 24 + (i % 3) * 286
-        y = 89 + (i // 3) * 101
-        s.rect(x, y, 280, 94, theme["panel"], 8, theme["border"])
-        s.label(x+13, y+19, g["name"], 12, theme["text"], 600)
-        s.label(x+267, y+19, str(len(g["items"])), 11, theme["muted"], 400, "right")
-        s.line(x+12, y+29, x+268, y+29)
-        for j, (name, icon) in enumerate(g["items"][:4]):
-            xx = x+13+j*64
-            s.rect(xx+7, y+38, 46, 32, theme["accent_bg"], 6)
-            s.logo(xx+19, y+43, 22, name, icon, icons)
-            short = {"scikit-learn":"sklearn","TensorFlow":"TF","Hugging Face":"HF",
-                     "Tailwind CSS":"Tailwind","TypeScript":"TypeScript",
-                     "LlamaIndex":"LlamaIndex","GitHub Actions":"Actions"}.get(name, name)
-            s.label(xx+30, y+83, short, 9, theme["muted"], 400, "center")
-    s.label(24, 296, "Expand a category below for the full stack.", 11, theme["muted"])
-    return s.finish()
-
-
-def tech_detail(theme, font, group, icons) -> str:
-    items = group["items"]
-    cols = min(5, len(items))
-    rows = math.ceil(len(items) / cols)
-    height = 90 + rows*83 + 14
-    s = SVG(height, theme, font, group["name"], ", ".join(i[0] for i in items))
-    s.heading(group["name"], group["subtitle"], f"{len(items)} TECHNOLOGIES")
-    tile_w = (WIDTH - 48 - (cols-1)*8)/cols
-    for i, (name, icon) in enumerate(items):
-        x = 24+(i%cols)*(tile_w+8)
-        y = 88+(i//cols)*83
-        s.rect(round(x, 2), y, round(tile_w, 2), 75, theme["panel"], 8, theme["border"])
-        s.logo(round(x+tile_w/2-13, 2), y+12, 26, name, icon, icons)
-        s.label(x+tile_w/2, y+60, name, 13, theme["text"], 600, "center")
-    return s.finish()
 
 
 def display_number(value: int | None) -> str:
@@ -413,111 +347,103 @@ def mode_tag(snap: Snapshot) -> str:
 
 def stats_card(theme, font, snap: Snapshot) -> str:
     rows = language_rows(snap.languages)
-    metrics = [("STARS EARNED", snap.stars, "Public owned repos"),
-               ("COMMITS", snap.commits, "Last 365 days"),
-               ("PULL REQUESTS", snap.prs, "Visible, all time"),
-               ("MERGED PRS", snap.merged, "Visible, all time"),
-               ("ISSUES", snap.issues, "Visible, all time"),
-               ("CONTRIBUTED REPOS", snap.repositories, "Recent, external")]
-    desc = mode_tag(snap) + "; " + "; ".join(f"{m[0]}: {display_number(m[1])} ({m[2]})" for m in metrics)
+    metrics = [
+        ("Stars earned", snap.stars, "Public owned repos"),
+        ("Commits", snap.commits, "Last 365 days"),
+        ("Pull requests", snap.prs, "Visible, all time"),
+        ("Merged PRs", snap.merged, "Visible, all time"),
+        ("Issues", snap.issues, "Visible, all time"),
+        ("Contributed repos", snap.repositories, "Recent, external"),
+    ]
+    desc = mode_tag(snap) + "; " + "; ".join(
+        f"{name}: {display_number(value)} ({context})" for name, value, context in metrics
+    )
     if rows:
         desc += "; Languages: " + ", ".join(f"{name} {pct:.1f}%" for name, pct in rows)
-    s = SVG(405, theme, font, "GitHub overview and language usage", desc)
-    s.heading("GITHUB OVERVIEW", "Activity metrics and language distribution", mode_tag(snap))
+    legend_height = 28 * ((len(rows) + 1) // 2) if rows else 28
+    s = SVG(304 + legend_height, theme, font, "GitHub statistics and language usage", desc)
     for i, (name, value, context) in enumerate(metrics):
-        x, y = 24 + (i%3)*286, 88 + (i//3)*88
-        s.rect(x, y, 280, 80, theme["panel"], 8, theme["border"])
-        s.label(x+12, y+18, name, 12, theme["muted"], 600)
-        s.label(x+12, y+49, display_number(value), 28, theme["accent"], 600)
-        s.label(x+12, y+68, context, 11, theme["muted"])
-    s.line(24, 266, WIDTH-24, 266)
-    s.label(24, 286, "LANGUAGE DISTRIBUTION", 15, theme["text"], 600)
-    s.label(WIDTH-24, 286, "Owned public, non-fork code bytes", 11, theme["muted"], 400, "right")
-    bar_x, bar_y, bar_w = 24, 298, WIDTH-48
-    s.rect(bar_x, bar_y, bar_w, 10, theme["panel2"], 5)
+        x, y = (i % 3) * 201, (i // 3) * 98
+        s.label(x, y + 36, display_number(value), 35, theme["accent"], 600)
+        s.label(x, y + 62, name, 18, weight=600)
+        s.label(x, y + 83, context, 15, theme["muted"])
+
+    s.line(0, 199, WIDTH, 199)
+    s.label(0, 230, "Languages", 20, weight=600)
+    s.label(0, 252, "Bytes in public, owned non-forks (excluding this profile)", 16, theme["muted"])
+    palette = [theme["accent"], "#C36A1B", "#F0BC71", "#7D8DA8", "#A1AEC1", "#6C7786"]
     if rows:
-        palette = ["#F7931E", "#C36A1B", "#F0BC71", "#7D8DA8", "#B8C4D3", "#7C8794"] if theme["bg"] == "#0D1117" else ["#A94F00","#DF8A33","#F0BC71","#52647D","#9AA9BB","#74808E"]
-        cursor = bar_x
-        for i, (_, pct) in enumerate(rows):
-            w = bar_w*pct/100
-            if i == len(rows)-1:
-                w = bar_x+bar_w-cursor
-            s.rect(round(cursor, 3), bar_y, round(max(0,w), 3), 10, palette[i], 1)
-            cursor += w
+        x = 0
         for i, (name, pct) in enumerate(rows):
-            x, y = 24+(i%2)*428, 331+(i//2)*22
-            s.rect(x, y-10, 10, 10, palette[i], 2)
-            truncated = name if len(name) <= 30 else name[:27]+"..."
-            s.label(x+18, y, truncated, 12, theme["text"])
-            s.label(x+406, y, f"{pct:.1f}%", 12, theme["muted"], 600, "right")
+            right = WIDTH if i == len(rows) - 1 else x + WIDTH * pct / 100
+            s.rect(round(x, 3), 268, round(right - x, 3), 9, palette[i])
+            x = right
+            lx, ly = (i % 2) * 304, 300 + (i // 2) * 28
+            s.rect(lx, ly - 11, 11, 11, palette[i], 2)
+            shortened = name if len(name) <= 21 else name[:18] + "..."
+            s.label(lx + 20, ly, shortened, 17)
+            s.label(lx + 292, ly, f"{pct:.1f}%", 17, theme["muted"], 400, "right")
     else:
-        message = "Awaiting the first successful GitHub sync." if snap.mode == "placeholder" else "No language data available."
-        s.label(24, 337, message, 14, theme["muted"])
-    s.label(24, 390, ("Sample numbers for layout approval only." if snap.mode == "demo" else
-                        f"Data through {snap.end.isoformat()} UTC" if snap.mode == "live" else "Metrics will appear after the first successful workflow run."),
-            11, theme["muted"])
+        s.label(0, 296, "No language data available.", 17, theme["muted"])
+    status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
+    s.label(0, s.height - 8, status, 15, theme["muted"])
     return s.finish()
 
 
 def graph_card(theme, font, snap: Snapshot) -> str:
     current, longest = streaks(snap.days, snap.start, snap.end)
-    metrics = [("CONTRIBUTIONS", snap.total), ("CURRENT STREAK", current),
-               ("LONGEST STREAK", longest), ("ACTIVE DAYS", snap.active)]
+    metrics = [
+        ("Contributions", snap.total), ("Current streak", current),
+        ("Longest streak", longest), ("Active days", snap.active),
+    ]
     if snap.mode == "placeholder":
         metrics = [(name, None) for name, _ in metrics]
-    desc = mode_tag(snap) + "; " + "; ".join(f"{name}: {display_number(val)}" for name, val in metrics)
-    s = SVG(325, theme, font, "Contribution activity, rolling 365 days", desc)
-    s.heading("CONTRIBUTION ACTIVITY", "Rolling 365-day contribution calendar", mode_tag(snap))
+    desc = mode_tag(snap) + "; " + "; ".join(
+        f"{name}: {display_number(value)}" for name, value in metrics
+    )
+    desc += f"; Calendar: {snap.start.isoformat()} to {snap.end.isoformat()} UTC"
+    s = SVG(425, theme, font, "Contribution activity, rolling 365 days", desc)
     for i, (name, value) in enumerate(metrics):
-        x = 24+i*215
-        s.label(x, 96, name, 11, theme["muted"], 600)
-        s.label(x, 130, display_number(value), 30, theme["accent"], 600)
-        if i:
-            s.line(x-13, 87, x-13, 136)
-    s.line(24, 145, WIDTH-24, 145)
-    anchor = snap.start - timedelta(days=(snap.start.weekday()+1)%7)
-    cell, step = 12, 15.55
-    grid_x, grid_y = 49, 176
-    for i, weekday in enumerate(("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat")):
-        if i in (1,3,5):
-            s.label(24, grid_y+i*step+10, weekday, 9, theme["muted"])
-    previous_month = None
-    labels_x = -100
+        x = i * 151
+        s.label(x, 34, display_number(value), 35, theme["accent"], 600)
+        s.label(x, 60, name, 16, weight=600)
+
+    anchor = snap.start - timedelta(days=(snap.start.weekday() + 1) % 7)
+    # Two consecutive bands of weeks preserve Sunday alignment on narrow screens.
+    weeks_per_band, step, cell, left = 27, 20.4, 15, 47
+    band_tops = (114, 260)
+    for top in band_tops:
+        for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+            s.label(0, top + weekday * 16 + 12, label, 15, theme["muted"])
+    last_month = None
+    last_label_x = 0
     for day in date_range(snap.start, snap.end):
-        delta = (day-anchor).days
-        week, weekday = divmod(delta, 7)
-        x, y = grid_x+week*step, grid_y+weekday*step
-        if day.month != previous_month and x-labels_x > 33:
-            s.label(x, grid_y-8, day.strftime("%b"), 10, theme["muted"])
-            previous_month = day.month
-            labels_x = x
-        if snap.mode == "placeholder":
-            color = theme["levels"][0]
-        else:
-            color = theme["levels"][snap.levels[day]]
-        stroke = theme["muted"] if day == snap.end else None
-        s.rect(round(x, 2), round(y, 2), cell, cell, color, 2, stroke, 1)
-    s.line(24, 290, WIDTH-24, 290)
-    footer = "Sample data for design preview." if snap.mode == "demo" else (
-        "Calendar pending first sync." if snap.mode == "placeholder" else
-        f"{snap.start.strftime('%d %b %Y')} - {snap.end.strftime('%d %b %Y')} | Streaks within this window")
-    s.label(24, 310, footer, 10.5, theme["muted"])
-    s.label(748, 310, "Less", 10, theme["muted"], 400, "right")
+        week, weekday = divmod((day - anchor).days, 7)
+        band, column = divmod(week, weeks_per_band)
+        x, top = round(left + column * step, 2), band_tops[band]
+        month = (band, day.month)
+        new_band = last_month is None or band != last_month[0]
+        if month != last_month and x <= WIDTH - 30 and (new_band or x - last_label_x >= 43):
+            s.label(x, top - 11, day.strftime("%b"), 16, theme["muted"])
+            last_month, last_label_x = month, x
+        level = snap.levels[day] if snap.mode != "placeholder" else 0
+        s.rect(x, top + weekday * 16, cell, 13, theme["levels"][level], 2,
+               theme["muted"] if day == snap.end else None)
+
+    status = (f"{snap.start:%d %b %Y} - {snap.end:%d %b %Y} UTC"
+              if snap.mode == "live" else mode_tag(snap))
+    s.label(0, 404, status, 15, theme["muted"])
+    s.label(425, 404, "Less", 15, theme["muted"])
     for i, color in enumerate(theme["levels"]):
-        s.rect(755+i*16, 299, 12, 12, color, 2)
-    s.label(WIDTH-24, 310, "More", 10, theme["muted"], 400, "right")
+        s.rect(471 + i * 17, 392, 13, 13, color, 2)
+    s.label(599, 404, "More", 15, theme["muted"], 400, "right")
     return s.finish()
 
 
-def render_assets(snapshot: Snapshot, out: Path, font_file: Path, root: Path = ROOT) -> list[Path]:
+def render_assets(snapshot: Snapshot, out: Path, font_file: Path) -> list[Path]:
     font = Typeface(font_file)
-    groups = json.loads((root/"config/stack.json").read_text())
-    icons = json.loads((root/"config/icons.json").read_text())
     assets = {}
     for name, theme in THEMES.items():
-        assets[f"stack-{name}.svg"] = tech_overview(theme, font, groups, icons)
-        for group in groups:
-            assets[f"stack-{group['id']}-{name}.svg"] = tech_detail(theme, font, group, icons)
         assets[f"stats-{name}.svg"] = stats_card(theme, font, snapshot)
         assets[f"contributions-{name}.svg"] = graph_card(theme, font, snapshot)
     # Validate all files before touching any existing output.
