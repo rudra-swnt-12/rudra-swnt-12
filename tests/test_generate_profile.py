@@ -100,7 +100,7 @@ class TestRendering(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 output=Path(tmp)
                 files=gp.render_assets(snap,output,font)
-                self.assertEqual(len(files),8)
+                self.assertEqual(len(files),12)
                 for path in files:
                     svg=ElementTree.parse(path).getroot()
                     expected_width = {
@@ -285,3 +285,23 @@ class TestConsoleLayout(unittest.TestCase):
         self.assertAlmostEqual((right_edge(expanded) - left) / (right_edge(previous) - left),
                                gp.EXTENDED_GRID_RATIO, places=4)
         self.assertLessEqual(right_edge(expanded), int(extended.get("width")))
+
+    def test_statistics_bar_and_divider_share_heatmap_boundary(self):
+        font = gp.Typeface(ROOT / 'assets/fonts/FiraCode.ttf')
+        ns = {"svg": "http://www.w3.org/2000/svg"}
+        theme = gp.THEMES["dark"]
+        for today in (date(2026, 12, 1), date(2026, 12, 25)):
+            snapshot = gp.demo_snapshot(today)
+            for width, options in ((gp.WIDTH, {}), (gp.WIDE_CONTRIBUTION_WIDTH, {"wide": True}),
+                                   (gp.EXTENDED_CONTRIBUTION_WIDTH, {"extended": True})):
+                with self.subTest(today=today, width=width):
+                    stats = ElementTree.fromstring(gp.stats_card(theme, font, snapshot, canvas_width=width))
+                    heatmap = ElementTree.fromstring(gp.graph_card(theme, font, snapshot, **options))
+                    bar = [rect for rect in stats.findall("svg:rect", ns) if rect.get("y") == "302"]
+                    last_cell = heatmap.findall("svg:rect", ns)[-6]
+                    bar_edge = float(bar[-1].get("x")) + float(bar[-1].get("width"))
+                    heatmap_edge = float(last_cell.get("x")) + float(last_cell.get("width"))
+                    self.assertAlmostEqual(bar_edge, heatmap_edge, delta=.002)
+                    self.assertEqual(stats.get("width"), heatmap.get("width"))
+                    divider = stats.find("svg:path", ns)
+                    self.assertEqual(divider.get("d"), f"M0 220H{round(gp.heatmap_layout(today, width).right, 3)}")

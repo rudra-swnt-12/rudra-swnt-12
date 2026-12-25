@@ -91,9 +91,13 @@
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/github-statistics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/github-statistics-light.svg"><img alt="GitHub Statistics" src="./assets/headings/github-statistics-dark.svg" height="32"></picture>
 
 <picture>
+  <source media="(min-width: 1260px) and (prefers-color-scheme: dark)" srcset="./assets/stats-extended-dark.svg">
+  <source media="(min-width: 1260px)" srcset="./assets/stats-extended-light.svg">
+  <source media="(min-width: 1120px) and (prefers-color-scheme: dark)" srcset="./assets/stats-wide-dark.svg">
+  <source media="(min-width: 1120px)" srcset="./assets/stats-wide-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
-  <img src="./assets/stats-dark.svg" alt="GitHub activity totals and language distribution for owned public non-fork repositories" width="600">
+  <img src="./assets/stats-dark.svg" alt="GitHub activity totals and language distribution for owned public non-fork repositories">
 </picture>
 
 <br>
@@ -110,4 +114,4 @@
   <img src="./assets/contributions-dark.svg" alt="Six-month GitHub contribution heatmap with rolling 365-day totals, current and longest streaks, and active days">
 </picture>
 
-[View contribution activity on GitHub](https://github.com/rudra-swnt-12?tab=overview)
+[![View contribution activity on GitHub](./assets/contribution-activity-link.svg)](https://github.com/rudra-swnt-12?tab=overview)

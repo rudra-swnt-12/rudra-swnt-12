@@ -352,7 +352,9 @@ def mode_tag(snap: Snapshot) -> str:
             "live": "GITHUB API / PUBLIC VIEW"}[snap.mode]
 
 
-def stats_card(theme, font, snap: Snapshot) -> str:
+def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
+    content_width = heatmap_layout(snap.end, canvas_width).right
+    legend_column = (content_width - 16) / 2
     rows = language_rows(snap.languages)
     metrics = [
         ("Stars earned", snap.stars, "Public owned repos"),
@@ -370,28 +372,28 @@ def stats_card(theme, font, snap: Snapshot) -> str:
     legend_rows = max(1, (len(rows) + 1) // 2)
     legend_height = 28 + (legend_rows - 1) * 31
     content_height = 341 + legend_height
-    s = SVG(content_height + 24, theme, font, "GitHub statistics and language usage", desc)
+    s = SVG(content_height + 24, theme, font, "GitHub statistics and language usage", desc, width=canvas_width)
     for i, (name, value, context) in enumerate(metrics):
-        x, y = (i % 3) * 201, (i // 3) * 105
+        x, y = (i % 3) * content_width / 3, (i // 3) * 105
         s.label(x, y + 36, display_number(value), 35, theme["accent"], 600)
         s.label(x, y + 64, name, 18, weight=600)
         s.label(x, y + 85, context, 15, theme["muted"])
 
-    s.line(0, 220, WIDTH, 220)
+    s.line(0, 220, round(content_width, 3), 220)
     s.label(0, 262, "Languages", 20, weight=600)
     s.label(0, 284, "Bytes in public, owned non-forks (excluding this profile)", 16, theme["muted"])
     palette = [theme["accent"], "#C36A1B", "#F0BC71", "#7D8DA8", "#A1AEC1", "#6C7786"]
     if rows:
         x = 0
         for i, (name, pct) in enumerate(rows):
-            right = WIDTH if i == len(rows) - 1 else x + WIDTH * pct / 100
+            right = content_width if i == len(rows) - 1 else x + content_width * pct / 100
             s.rect(round(x, 3), 302, round(right - x, 3), 9, palette[i])
             x = right
-            lx, ly = (i % 2) * 304, 336 + (i // 2) * 31
-            s.rect(lx, ly - 11, 11, 11, palette[i], 2)
+            lx, ly = (i % 2) * (legend_column + 16), 336 + (i // 2) * 31
+            s.rect(round(lx, 3), ly - 11, 11, 11, palette[i], 2)
             shortened = name if len(name) <= 21 else name[:18] + "..."
             s.label(lx + 20, ly, shortened, 17)
-            s.label(lx + 292, ly, f"{pct:.1f}%", 17, theme["muted"], 400, "right")
+            s.label(lx + legend_column, ly, f"{pct:.1f}%", 17, theme["muted"], 400, "right")
     else:
         s.label(0, 332, "No language data available.", 17, theme["muted"])
     status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
@@ -405,6 +407,37 @@ def heatmap_start(end: date) -> date:
     return date(year, month + 1, 1)
 
 
+@dataclass(frozen=True)
+class HeatmapLayout:
+    start: date
+    anchor: date
+    last: date
+    weeks: int
+    left: int
+    scale: float
+    grid_width: float
+
+    @property
+    def right(self) -> float:
+        return self.left + self.grid_width
+
+
+def heatmap_layout(end: date, canvas_width: int) -> HeatmapLayout:
+    start = heatmap_start(end)
+    anchor = start - timedelta(days=(start.weekday() + 1) % 7)
+    last = end + timedelta(days=(5 - end.weekday()) % 7)
+    weeks = ((last - anchor).days + 1) // 7
+    left = 32 if canvas_width == WIDTH else 46
+    nominal_width = weeks * 18 + (weeks - 1) * 5
+    original_scale = min(1, (WIDTH - 46) / nominal_width)
+    fit_width = min(canvas_width, WIDE_CONTRIBUTION_WIDTH)
+    scale = min(original_scale * 1.11, (fit_width - left) / nominal_width)
+    grid_width = nominal_width * scale
+    if canvas_width == EXTENDED_CONTRIBUTION_WIDTH:
+        grid_width *= EXTENDED_GRID_RATIO
+    return HeatmapLayout(start, anchor, last, weeks, left, scale, grid_width)
+
+
 def graph_card(theme, font, snap: Snapshot, *, wide=False, extended=False) -> str:
     current, longest = streaks(snap.days, snap.start, snap.end)
     metrics = [
@@ -413,27 +446,18 @@ def graph_card(theme, font, snap: Snapshot, *, wide=False, extended=False) -> st
     ]
     if snap.mode == "placeholder":
         metrics = [(name, None) for name, _ in metrics]
-    start = heatmap_start(snap.end)
+    svg_width = EXTENDED_CONTRIBUTION_WIDTH if extended else WIDE_CONTRIBUTION_WIDTH if wide else WIDTH
+    layout = heatmap_layout(snap.end, svg_width)
+    start = layout.start
     desc = mode_tag(snap) + "; Rolling 365-day metrics; " + "; ".join(
         f"{name}: {display_number(value)}" for name, value in metrics
     )
     desc += f"; Six-month calendar: {start.isoformat()} to {snap.end.isoformat()} UTC"
-    anchor = start - timedelta(days=(start.weekday() + 1) % 7)
-    last = snap.end + timedelta(days=(5 - snap.end.weekday()) % 7)
-    weeks = ((last - anchor).days + 1) // 7
-    wide = wide or extended
-    canvas_width = WIDE_CONTRIBUTION_WIDTH if wide else WIDTH
-    svg_width = EXTENDED_CONTRIBUTION_WIDTH if extended else canvas_width
-    # Keep the weekday labels at their existing size, with a 5 px minimum gutter.
-    left, top = (46 if wide else 32), 220
-    width, height, gap_x, gap_y, radius = 18, 10, 5, 4, 2
-    nominal_width = weeks * width + (weeks - 1) * gap_x
-    original_scale = min(1, (WIDTH - 46) / nominal_width)
-    scale = min(original_scale * 1.11, (canvas_width - left) / nominal_width)
+    anchor, last, weeks = layout.anchor, layout.last, layout.weeks
+    left, scale, grid_width = layout.left, layout.scale, layout.grid_width
+    top = 220
+    height, gap_x, gap_y, radius = 10, 5, 4, 2
     horizontal_gap = gap_x * scale
-    grid_width = nominal_width * scale
-    if extended:
-        grid_width *= EXTENDED_GRID_RATIO
     cell_width = (grid_width - (weeks - 1) * horizontal_gap) / weeks
     cell_height = height * scale
     step_x, step_y = cell_width + horizontal_gap, (height + gap_y) * scale
@@ -488,6 +512,8 @@ def render_assets(snapshot: Snapshot, out: Path, font_file: Path) -> list[Path]:
     assets = {}
     for name, theme in THEMES.items():
         assets[f"stats-{name}.svg"] = stats_card(theme, font, snapshot)
+        assets[f"stats-wide-{name}.svg"] = stats_card(theme, font, snapshot, canvas_width=WIDE_CONTRIBUTION_WIDTH)
+        assets[f"stats-extended-{name}.svg"] = stats_card(theme, font, snapshot, canvas_width=EXTENDED_CONTRIBUTION_WIDTH)
         assets[f"contributions-{name}.svg"] = graph_card(theme, font, snapshot)
         assets[f"contributions-wide-{name}.svg"] = graph_card(theme, font, snapshot, wide=True)
         assets[f"contributions-extended-{name}.svg"] = graph_card(theme, font, snapshot, extended=True)
