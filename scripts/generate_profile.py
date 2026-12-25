@@ -352,6 +352,19 @@ def mode_tag(snap: Snapshot) -> str:
             "live": "GITHUB API / PUBLIC VIEW"}[snap.mode]
 
 
+def text_width(font, text, size, weight=400):
+    return sum(font.glyph(char, weight)[2] for char in text) * size / font.units
+
+
+def column_positions(widths, content_width):
+    """Spread the measured column bounds with equal space between them."""
+    gap = max(0, (content_width - sum(widths)) / (len(widths) - 1))
+    positions = [0]
+    for width in widths[:-1]:
+        positions.append(positions[-1] + width + gap)
+    return positions
+
+
 def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
     content_width = heatmap_layout(snap.end, canvas_width).right
     legend_column = (content_width - 16) / 2
@@ -373,8 +386,17 @@ def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
     legend_height = 28 + (legend_rows - 1) * 31
     content_height = 341 + legend_height
     s = SVG(content_height + 24, theme, font, "GitHub statistics and language usage", desc, width=canvas_width)
+    widths = [
+        max(
+            max(text_width(font, display_number(value), 35, 600),
+                text_width(font, name, 18, 600), text_width(font, context, 15))
+            for name, value, context in metrics[column::3]
+        )
+        for column in range(3)
+    ]
+    positions = column_positions(widths, content_width)
     for i, (name, value, context) in enumerate(metrics):
-        x, y = (i % 3) * content_width / 3, (i // 3) * 105
+        x, y = positions[i % 3], (i // 3) * 105
         s.label(x, y + 36, display_number(value), 35, theme["accent"], 600)
         s.label(x, y + 64, name, 18, weight=600)
         s.label(x, y + 85, context, 15, theme["muted"])
@@ -466,16 +488,24 @@ def graph_card(theme, font, snap: Snapshot, *, wide=False, extended=False) -> st
     footer_baseline = footer_top + 12
     s = SVG(footer_baseline + 27, theme, font, "Contribution activity", desc, width=svg_width)
     s.label(0, 26, "Rolling 365 days", 15, theme["muted"])
+    sizes = (44, 34, 34, 34)
+    numbers = [display_number(value) for _, value in metrics]
+    number_widths = [text_width(font, number, size, 600)
+                     for number, size in zip(numbers, sizes)]
+    widths = [
+        max(text_width(font, name, 16, 600),
+            width + (5 + text_width(font, "d", 16) if i and value is not None else 0))
+        for i, ((name, value), width) in enumerate(zip(metrics, number_widths))
+    ]
+    positions = column_positions(widths, layout.right)
     for i, (name, value) in enumerate(metrics):
-        x = (0, 168, 326, 484)[i]
-        size = 44 if i == 0 else 34
-        number = display_number(value)
-        s.label(x, 77, number, size, theme["accent"], 600)
+        x = positions[i]
+        s.label(x, 77, numbers[i], sizes[i], theme["accent"], 600)
         s.label(x, 104, name, 16, weight=600)
         if i and value is not None:
-            advance = sum(font.glyph(char, 600)[2] for char in number)
-            s.label(x + advance * size / font.units + 5, 77, "d", 16, theme["muted"])
-    s.line(146, 49, 146, 106)
+            s.label(x + number_widths[i] + 5, 77, "d", 16, theme["muted"])
+    divider = round((widths[0] + positions[1]) / 2, 3)
+    s.line(divider, 49, divider, 106)
 
     s.label(0, 169, "Last six calendar months", 18, weight=600)
     for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):

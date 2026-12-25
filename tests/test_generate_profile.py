@@ -249,7 +249,10 @@ class TestConsoleLayout(unittest.TestCase):
                          wide.find("svg:desc", namespace).text)
         for old, new in zip(narrow.findall("svg:g", namespace)[:13],
                             wide.findall("svg:g", namespace)[:13], strict=True):
-            self.assertEqual(ElementTree.tostring(old), ElementTree.tostring(new))
+            self.assertEqual(old.get("transform").split()[1:], new.get("transform").split()[1:])
+            self.assertEqual(old.get("fill"), new.get("fill"))
+            self.assertEqual([ElementTree.tostring(glyph) for glyph in old],
+                             [ElementTree.tostring(glyph) for glyph in new])
         narrow_grid = narrow.findall("svg:rect", namespace)[:-5]
         wide_grid = wide.findall("svg:rect", namespace)[:-5]
         self.assertAlmostEqual(float(wide_grid[0].get("width")) /

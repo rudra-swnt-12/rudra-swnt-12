@@ -3,12 +3,21 @@ from html import unescape
 import re
 from textwrap import wrap
 
-from generate_profile import ROOT, SVG, THEMES, Typeface
+from generate_profile import (
+    EXTENDED_CONTRIBUTION_WIDTH, ROOT, SVG, THEMES, Typeface, WIDE_CONTRIBUTION_WIDTH,
+)
 
 GREETING = "Hello, I'm Rudra Sawant"
 SUBHEADING = "Never quite done."
 ORANGE = "#F7931E"
-ABOUT_LAYOUTS = {"wide": (590, 15.5), "narrow": (320, 15)}
+# Native GitHub Markdown indents list content by 2em (32 px).
+ABOUT_LIST_INDENT = 32
+ABOUT_LAYOUTS = {
+    "wide": (590, 15.5),
+    "narrow": (320, 15),
+    "aligned": (WIDE_CONTRIBUTION_WIDTH - ABOUT_LIST_INDENT, 15.5),
+    "extended": (EXTENDED_CONTRIBUTION_WIDTH - ABOUT_LIST_INDENT, 15.5),
+}
 LOOP_SECONDS = 7.2
 
 
