@@ -27,8 +27,8 @@ cards are the authoritative values.
 
 ## Metrics
 
-- Contributions, active days and streaks refer to the displayed rolling 365-day
-  UTC calendar. A current streak may end yesterday if today is still inactive.
+- Contributions, active days and streaks use a rolling 365-day UTC window. The
+  heatmap shows the current calendar month and the five preceding months. A current streak may end yesterday if today is still inactive.
 - Commits are GitHub's commit contributions for that same period.
 - Opened/merged pull requests and issues are visible-user totals.
 - Contributed repositories are GitHub's recent external contribution count.

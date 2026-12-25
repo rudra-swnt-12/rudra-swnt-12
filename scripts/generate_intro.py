@@ -9,21 +9,31 @@ GREETING = "Hello, I'm Rudra Sawant"
 SUBHEADING = "Never quite done."
 ORANGE = "#F7931E"
 ABOUT_LAYOUTS = {"wide": (590, 15.5), "narrow": (320, 15)}
-ANIMATION = """
-<style>
-  .noise { opacity: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .letter { animation: resolve .24s step-end var(--delay) both; }
-    .noise-first { animation: noise-first .24s step-end var(--delay) both; }
-    .noise-second { animation: noise-second .24s step-end var(--delay) both; }
-    .cursor { animation: cursor 1.2s ease-in-out 1.82s infinite alternate both; }
-  }
-  @keyframes resolve { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes noise-first { 0% { opacity: .46; } 45%, 100% { opacity: 0; } }
-  @keyframes noise-second { 0%, 100% { opacity: 0; } 45% { opacity: .55; } }
-  @keyframes cursor { from { opacity: .28; } to { opacity: .85; } }
-</style>
-"""
+LOOP_SECONDS = 7.2
+
+
+def animation_styles():
+    rules = ['.noise { opacity: 0; }', '@media (prefers-reduced-motion: no-preference) {']
+    for i, char in enumerate(GREETING):
+        if char == " ":
+            continue
+        # Each character changes twice, then holds until the shared reset.
+        shift = (.24 + 1.31 * i / (len(GREETING) - 1)) / LOOP_SECONDS * 100
+        resolved = shift + .24 / LOOP_SECONDS * 100
+        for kind, frames in (
+            ("letter", f"0% {{ opacity: 0 }} {resolved:.3f}%, 100% {{ opacity: 1 }}"),
+            ("noise-first", f"0% {{ opacity: .46 }} {shift:.3f}%, 100% {{ opacity: 0 }}"),
+            ("noise-second", f"0%, 100% {{ opacity: 0 }} {shift:.3f}% {{ opacity: .55 }} {resolved:.3f}% {{ opacity: 0 }}"),
+        ):
+            animation = f"{kind}-{i}"
+            rules.append(f".{animation} {{ animation: {animation} {LOOP_SECONDS}s step-end infinite; }}")
+            rules.append(f"@keyframes {animation} {{ {frames} }}")
+    rules.extend([
+        ".cursor { animation: cursor 1.2s ease-in-out infinite alternate; }",
+        "@keyframes cursor { from { opacity: .28; } to { opacity: .85; } }",
+        "}",
+    ])
+    return "<style>" + "\n".join(rules) + "</style>"
 
 
 def greeting_svg(font, theme, animated=True):
@@ -32,19 +42,19 @@ def greeting_svg(font, theme, animated=True):
     cursor_x = len(GREETING) * advance + 3
     svg = SVG(69, theme, font, GREETING, SUBHEADING, width=int(cursor_x + 8))
     if animated:
-        svg.add(ANIMATION)
+        svg.add(animation_styles())
         noise = "01+*#%?<>"
         for i, char in enumerate(GREETING):
             if char == " ":
                 continue
             x = i * advance
-            delay = .16 + 1.39 * i / (len(GREETING) - 1)
             for kind, glyph in (
                 ("letter", char),
-                ("noise noise-first", noise[i % len(noise)]),
-                ("noise noise-second", noise[(i + 4) % len(noise)]),
+                ("noise-first", noise[i % len(noise)]),
+                ("noise-second", noise[(i + 4) % len(noise)]),
             ):
-                svg.add(f'<g class="{kind}" style="--delay:{delay:.3f}s">')
+                fallback = "" if kind == "letter" else " noise"
+                svg.add(f'<g class="{kind}-{i}{fallback}">')
                 svg.label(x, 31, glyph, size, ORANGE, 600)
                 svg.add("</g>")
     else:

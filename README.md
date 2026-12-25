@@ -103,7 +103,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg">
-  <img src="./assets/contributions-dark.svg" alt="Rolling 365-day GitHub contribution calendar with totals, current and longest streaks, and active days" width="600">
+  <img src="./assets/contributions-dark.svg" alt="Six-month GitHub contribution heatmap with rolling 365-day totals, current and longest streaks, and active days" width="600">
 </picture>
 
 [View contribution activity on GitHub](https://github.com/rudra-swnt-12?tab=overview)

@@ -167,20 +167,53 @@ class TestLiveFailureSafety(unittest.TestCase):
 
 
 class TestConsoleLayout(unittest.TestCase):
-    def test_heatmap_preserves_day_order_and_intensity_across_bands(self):
+    def test_heatmap_preserves_day_order_and_intensity_in_continuous_weeks(self):
         snapshot = gp.demo_snapshot(date(2026, 12, 25))
         font = gp.Typeface(ROOT / 'assets/fonts/FiraCode.ttf')
         for theme in gp.THEMES.values():
             svg = ElementTree.fromstring(gp.graph_card(theme, font, snapshot))
             rectangles = svg.findall('{http://www.w3.org/2000/svg}rect')
-            days, legend = rectangles[:365], rectangles[365:]
+            expected = list(gp.date_range(date(2026, 7, 1), snapshot.end))
+            days, legend = rectangles[:len(expected)], rectangles[len(expected):]
             self.assertEqual(len(legend), 5)
             self.assertEqual([cell.get('fill') for cell in legend], theme['levels'])
             self.assertEqual(
                 [cell.get('fill') for cell in days],
-                [theme['levels'][snapshot.levels[day]] for day in gp.date_range(snapshot.start, snapshot.end)],
+                [theme['levels'][snapshot.levels[day]] for day in expected],
             )
             self.assertEqual(sum(cell.get('stroke') is not None for cell in days), 1)
             self.assertIsNotNone(days[-1].get('stroke'))
-            self.assertTrue(any(int(cell.get('y')) >= 260 for cell in days))
+            self.assertEqual(len({cell.get("y") for cell in days}), 7)
+            self.assertEqual(len({cell.get("x") for cell in days}), 26)
+            anchor = date(2026, 6, 28)
+            for day, cell in zip(expected, days, strict=True):
+                week, weekday = divmod((day - anchor).days, 7)
+                self.assertEqual((int(cell.get("x")), int(cell.get("y"))),
+                                 (46 + 19 * week, 168 + 19 * weekday))
+                self.assertEqual(cell.get("width"), cell.get("height"))
             self.assertTrue(all(float(cell.get('x')) + int(cell.get('width')) <= 600 for cell in days))
+
+
+    def test_heatmap_month_boundaries(self):
+        for end, start in (
+            (date(2026, 1, 1), date(2025, 8, 1)),
+            (date(2024, 2, 29), date(2023, 9, 1)),
+            (date(2026, 8, 31), date(2026, 3, 1)),
+            (date(2026, 12, 1), date(2026, 7, 1)),
+        ):
+            with self.subTest(end=end):
+                self.assertEqual(gp.heatmap_start(end), start)
+
+    def test_metrics_include_activity_outside_heatmap(self):
+        end = date(2026, 12, 25)
+        start = end - timedelta(days=364)
+        days = dict.fromkeys(gp.date_range(start, end), 0)
+        days.update({start: 3, start + timedelta(days=1): 2, end: 1})
+        snapshot = gp.Snapshot(start, end, days, dict.fromkeys(days, 0),
+                               None, None, None, None, None, None, {})
+        font = gp.Typeface(ROOT / 'assets/fonts/FiraCode.ttf')
+        svg = ElementTree.fromstring(gp.graph_card(gp.THEMES["dark"], font, snapshot))
+        desc = svg.find('{http://www.w3.org/2000/svg}desc').text
+        self.assertIn("Rolling 365-day metrics", desc)
+        self.assertIn("Contributions: 6; Current streak: 1; Longest streak: 2; Active days: 3", desc)
+        self.assertIn("Six-month calendar: 2026-07-01 to 2026-12-25 UTC", desc)

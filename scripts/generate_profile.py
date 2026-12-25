@@ -392,6 +392,12 @@ def stats_card(theme, font, snap: Snapshot) -> str:
     return s.finish()
 
 
+def heatmap_start(end: date) -> date:
+    """Start of the current calendar month and the five preceding it."""
+    year, month = divmod(end.year * 12 + end.month - 1 - 5, 12)
+    return date(year, month + 1, 1)
+
+
 def graph_card(theme, font, snap: Snapshot) -> str:
     current, longest = streaks(snap.days, snap.start, snap.end)
     metrics = [
@@ -400,45 +406,45 @@ def graph_card(theme, font, snap: Snapshot) -> str:
     ]
     if snap.mode == "placeholder":
         metrics = [(name, None) for name, _ in metrics]
-    desc = mode_tag(snap) + "; " + "; ".join(
+    start = heatmap_start(snap.end)
+    desc = mode_tag(snap) + "; Rolling 365-day metrics; " + "; ".join(
         f"{name}: {display_number(value)}" for name, value in metrics
     )
-    desc += f"; Calendar: {snap.start.isoformat()} to {snap.end.isoformat()} UTC"
-    s = SVG(439, theme, font, "Contribution activity, rolling 365 days", desc)
+    desc += f"; Six-month calendar: {start.isoformat()} to {snap.end.isoformat()} UTC"
+    s = SVG(320, theme, font, "Contribution activity", desc)
+    s.label(0, 18, "Rolling 365 days", 15, theme["muted"])
     for i, (name, value) in enumerate(metrics):
-        x = i * 151
-        s.label(x, 34, display_number(value), 35, theme["accent"], 600)
-        s.label(x, 60, name, 16, weight=600)
+        x = (0, 179, 326, 473)[i]
+        size = 44 if i == 0 else 34
+        number = display_number(value)
+        s.label(x, 63, number, size, theme["accent"], 600)
+        s.label(x, 86, name, 16, weight=600)
+        if i and value is not None:
+            advance = sum(font.glyph(char, 600)[2] for char in number)
+            s.label(x + advance * size / font.units + 5, 63, "d", 16, theme["muted"])
+    s.line(156, 31, 156, 88)
 
-    anchor = snap.start - timedelta(days=(snap.start.weekday() + 1) % 7)
-    # Two consecutive bands of weeks preserve Sunday alignment on narrow screens.
-    weeks_per_band, step, cell, left = 27, 20.4, 15, 47
-    band_tops = (126, 274)
-    for top in band_tops:
-        for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-            s.label(0, top + weekday * 16 + 12, label, 15, theme["muted"])
-    last_month = None
-    last_label_x = 0
-    for day in date_range(snap.start, snap.end):
+    s.label(0, 125, "Last six calendar months", 18, weight=600)
+    anchor = start - timedelta(days=(start.weekday() + 1) % 7)
+    step, cell, left, top = 19, 15, 46, 168
+    for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
+        s.label(0, top + weekday * step + 12, label, 15, theme["muted"])
+    for day in date_range(start, snap.end):
         week, weekday = divmod((day - anchor).days, 7)
-        band, column = divmod(week, weeks_per_band)
-        x, top = round(left + column * step, 2), band_tops[band]
-        month = (band, day.month)
-        new_band = last_month is None or band != last_month[0]
-        if month != last_month and x <= WIDTH - 30 and (new_band or x - last_label_x >= 43):
-            s.label(x, top - 11, day.strftime("%b"), 16, theme["muted"])
-            last_month, last_label_x = month, x
+        x = left + week * step
+        if day.day == 1:
+            s.label(x, top - 12, day.strftime("%b"), 16, theme["muted"])
         level = snap.levels[day] if snap.mode != "placeholder" else 0
-        s.rect(x, top + weekday * 16, cell, 13, theme["levels"][level], 2,
+        s.rect(x, top + weekday * step, cell, cell, theme["levels"][level], 2,
                theme["muted"] if day == snap.end else None)
 
-    status = (f"{snap.start:%d %b %Y} - {snap.end:%d %b %Y} UTC"
+    status = (f"{start:%d %b %Y} - {snap.end:%d %b %Y} UTC"
               if snap.mode == "live" else mode_tag(snap))
-    s.label(0, 418, status, 15, theme["muted"])
-    s.label(425, 418, "Less", 15, theme["muted"])
+    s.label(0, 308, status, 15, theme["muted"])
+    s.label(425, 308, "Less", 15, theme["muted"])
     for i, color in enumerate(theme["levels"]):
-        s.rect(471 + i * 17, 406, 13, 13, color, 2)
-    s.label(599, 418, "More", 15, theme["muted"], 400, "right")
+        s.rect(471 + i * 17, 296, 13, 13, color, 2)
+    s.label(599, 308, "More", 15, theme["muted"], 400, "right")
     return s.finish()
 
 
