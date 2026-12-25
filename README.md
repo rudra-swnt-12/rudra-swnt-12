@@ -1,15 +1,20 @@
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&pause=1000&color=F7931E&width=438&height=55&lines=%CA%9C%E1%B4%87%CA%9F%CA%9F%E1%B4%8F%2C+%C9%AA'%E1%B4%8D+%CA%80%E1%B4%9C%E1%B4%85%CA%80%E1%B4%80+s%E1%B4%80%E1%B4%A1%E1%B4%80%C9%B4%E1%B4%9B)](https://git.io/typing-svg)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/intro/greeting-light-static.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="./assets/intro/greeting-dark-static.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/intro/greeting-light.svg">
+  <img src="./assets/intro/greeting-dark.svg" alt="Hello, I'm Rudra Sawant. Never quite done.">
+</picture>
 
 <br>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/about-me-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/about-me-light.svg"><img alt="About Me" src="./assets/headings/about-me-dark.svg" height="32"></picture>
 
-- I’m currently building intelligent systems and research-driven AI solutions.
-- I’m looking to collaborate on AI/ML research, agentic AI, and open-source systems.
-- I’m looking for opportunities in AI/ML engineering and applied research.
-- I’m currently exploring advanced AI architectures, MLOps, edge AI, and data structures and algorithms in C++.
-- Ask me about machine learning, deep learning, generative AI, agentic AI, and system design.
-- Fun fact: I’ve played guitar at events.
+- <picture><source media="(prefers-color-scheme: light) and (max-width: 580px)" srcset="./assets/intro/about-1-light-narrow.svg"><source media="(max-width: 580px)" srcset="./assets/intro/about-1-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/intro/about-1-light-wide.svg"><img src="./assets/intro/about-1-dark-wide.svg" alt="I’m currently building intelligent systems and research-driven AI solutions." align="top"></picture>
+- <picture><source media="(prefers-color-scheme: light) and (max-width: 580px)" srcset="./assets/intro/about-2-light-narrow.svg"><source media="(max-width: 580px)" srcset="./assets/intro/about-2-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/intro/about-2-light-wide.svg"><img src="./assets/intro/about-2-dark-wide.svg" alt="I’m looking to collaborate on AI/ML research, agentic AI, and open-source systems." align="top"></picture>
+- <picture><source media="(prefers-color-scheme: light) and (max-width: 580px)" srcset="./assets/intro/about-3-light-narrow.svg"><source media="(max-width: 580px)" srcset="./assets/intro/about-3-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/intro/about-3-light-wide.svg"><img src="./assets/intro/about-3-dark-wide.svg" alt="I’m looking for opportunities in AI/ML engineering and applied research." align="top"></picture>
+- <picture><source media="(prefers-color-scheme: light) and (max-width: 580px)" srcset="./assets/intro/about-4-light-narrow.svg"><source media="(max-width: 580px)" srcset="./assets/intro/about-4-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/intro/about-4-light-wide.svg"><img src="./assets/intro/about-4-dark-wide.svg" alt="I’m currently exploring advanced AI architectures, MLOps, edge AI, and data structures and algorithms in C++." align="top"></picture>
+- <picture><source media="(prefers-color-scheme: light) and (max-width: 580px)" srcset="./assets/intro/about-5-light-narrow.svg"><source media="(max-width: 580px)" srcset="./assets/intro/about-5-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/intro/about-5-light-wide.svg"><img src="./assets/intro/about-5-dark-wide.svg" alt="Ask me about machine learning, deep learning, generative AI, agentic AI, and system design." align="top"></picture>
+- <picture><source media="(prefers-color-scheme: light) and (max-width: 580px)" srcset="./assets/intro/about-6-light-narrow.svg"><source media="(max-width: 580px)" srcset="./assets/intro/about-6-dark-narrow.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/intro/about-6-light-wide.svg"><img src="./assets/intro/about-6-dark-wide.svg" alt="Fun fact: I’ve played guitar at events." align="top"></picture>
 
 <br>
 
