@@ -258,12 +258,12 @@ def placeholder_snapshot(end: date) -> Snapshot:
 
 class Typeface:
     """Embed glyph outlines via SVG <defs>/<use>; no external font requests."""
-    def __init__(self, file: Path):
+    def __init__(self, file: Path, weights=(400, 600)):
         self.font = TTFont(file)
         self.units = self.font["head"].unitsPerEm
         self.cmap = self.font.getBestCmap()
         self.sets = {weight: self.font.getGlyphSet(location={"wght": weight})
-                     for weight in (400, 600)}
+                     for weight in weights}
         self.cache: dict[tuple[str, int], tuple[str, float]] = {}
 
     def glyph(self, char: str, weight: int) -> tuple[str, str, float]:
@@ -299,11 +299,11 @@ class SVG:
         self.add(f'<path d="M{x1} {y1}H{x2}" stroke="{color or self.theme["border"]}" stroke-width="{sw}"/>' if y1 == y2 else
                  f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{color or self.theme["border"]}" stroke-width="{sw}"/>')
 
-    def label(self, x, y, text, size=14, color=None, weight=400, align="left"):
+    def label(self, x, y, text, size=14, color=None, weight=400, align="left", letter_spacing=0):
         text = str(text)
         glyphs = [self.font.glyph(c, weight) for c in text]
         scale = size / self.font.units
-        width = sum(g[2] for g in glyphs) * scale
+        width = sum(g[2] for g in glyphs) * scale + max(0, len(glyphs) - 1) * letter_spacing
         if align == "right":
             x -= width
         elif align == "center":
@@ -314,7 +314,7 @@ class SVG:
             if path:
                 self.defs[gid] = path
                 parts.append(f'<use xlink:href="#{gid}" x="{advance:.3f}"/>')
-            advance += glyph_width
+            advance += glyph_width + letter_spacing / scale
         self.add(f'<g fill="{color or self.theme["text"]}" transform="translate({x:.3f} {y:.3f}) scale({scale:.6f} {-scale:.6f})">{"".join(parts)}</g>')
 
     def finish(self) -> str:
@@ -361,31 +361,32 @@ def stats_card(theme, font, snap: Snapshot) -> str:
     )
     if rows:
         desc += "; Languages: " + ", ".join(f"{name} {pct:.1f}%" for name, pct in rows)
-    legend_height = 28 * ((len(rows) + 1) // 2) if rows else 28
-    s = SVG(326 + legend_height, theme, font, "GitHub statistics and language usage", desc)
+    legend_rows = max(1, (len(rows) + 1) // 2)
+    legend_height = 28 + (legend_rows - 1) * 31
+    s = SVG(341 + legend_height, theme, font, "GitHub statistics and language usage", desc)
     for i, (name, value, context) in enumerate(metrics):
-        x, y = (i % 3) * 201, (i // 3) * 98
+        x, y = (i % 3) * 201, (i // 3) * 105
         s.label(x, y + 36, display_number(value), 35, theme["accent"], 600)
-        s.label(x, y + 62, name, 18, weight=600)
-        s.label(x, y + 83, context, 15, theme["muted"])
+        s.label(x, y + 64, name, 18, weight=600)
+        s.label(x, y + 85, context, 15, theme["muted"])
 
-    s.line(0, 211, WIDTH, 211)
-    s.label(0, 247, "Languages", 20, weight=600)
-    s.label(0, 269, "Bytes in public, owned non-forks (excluding this profile)", 16, theme["muted"])
+    s.line(0, 220, WIDTH, 220)
+    s.label(0, 262, "Languages", 20, weight=600)
+    s.label(0, 284, "Bytes in public, owned non-forks (excluding this profile)", 16, theme["muted"])
     palette = [theme["accent"], "#C36A1B", "#F0BC71", "#7D8DA8", "#A1AEC1", "#6C7786"]
     if rows:
         x = 0
         for i, (name, pct) in enumerate(rows):
             right = WIDTH if i == len(rows) - 1 else x + WIDTH * pct / 100
-            s.rect(round(x, 3), 287, round(right - x, 3), 9, palette[i])
+            s.rect(round(x, 3), 302, round(right - x, 3), 9, palette[i])
             x = right
-            lx, ly = (i % 2) * 304, 321 + (i // 2) * 28
+            lx, ly = (i % 2) * 304, 336 + (i // 2) * 31
             s.rect(lx, ly - 11, 11, 11, palette[i], 2)
             shortened = name if len(name) <= 21 else name[:18] + "..."
             s.label(lx + 20, ly, shortened, 17)
             s.label(lx + 292, ly, f"{pct:.1f}%", 17, theme["muted"], 400, "right")
     else:
-        s.label(0, 317, "No language data available.", 17, theme["muted"])
+        s.label(0, 332, "No language data available.", 17, theme["muted"])
     status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
     s.label(0, s.height - 8, status, 15, theme["muted"])
     return s.finish()

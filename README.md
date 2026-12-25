@@ -29,7 +29,7 @@
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/technical-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/technical-stack-light.svg"><img alt="Technical Stack" src="./assets/headings/technical-stack-dark.svg" height="32"></picture>
 
 <p>
-<strong>Languages & scripting</strong><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-labels/languages-light.svg"><img src="./assets/stack-labels/languages-dark.svg" height="20" alt="Languages &amp; scripting"></picture><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/python-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/python-light.svg"><img src="./assets/badges/python-dark.svg" height="32" alt="Python"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/cplusplus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/cplusplus-light.svg"><img src="./assets/badges/cplusplus-dark.svg" height="32" alt="C++"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/gnubash-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/gnubash-light.svg"><img src="./assets/badges/gnubash-dark.svg" height="32" alt="Bash"></picture>
@@ -37,7 +37,7 @@
 </p>
 
 <p>
-<strong>Machine learning</strong><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-labels/machine-learning-light.svg"><img src="./assets/stack-labels/machine-learning-dark.svg" height="20" alt="Machine learning"></picture><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/pytorch-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/pytorch-light.svg"><img src="./assets/badges/pytorch-dark.svg" height="32" alt="PyTorch"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/tensorflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/tensorflow-light.svg"><img src="./assets/badges/tensorflow-dark.svg" height="32" alt="TensorFlow"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/scikitlearn-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/scikitlearn-light.svg"><img src="./assets/badges/scikitlearn-dark.svg" height="32" alt="scikit-learn"></picture>
@@ -51,13 +51,13 @@
 </p>
 
 <p>
-<strong>Agents</strong><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-labels/agents-light.svg"><img src="./assets/stack-labels/agents-dark.svg" height="20" alt="Agents"></picture><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/langgraph-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/langgraph-light.svg"><img src="./assets/badges/langgraph-dark.svg" height="32" alt="LangGraph"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/modelcontextprotocol-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/modelcontextprotocol-light.svg"><img src="./assets/badges/modelcontextprotocol-dark.svg" height="32" alt="MCP"></picture>
 </p>
 
 <p>
-<strong>APIs & data</strong><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-labels/apis-data-light.svg"><img src="./assets/stack-labels/apis-data-dark.svg" height="20" alt="APIs &amp; data"></picture><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/fastapi-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/fastapi-light.svg"><img src="./assets/badges/fastapi-dark.svg" height="32" alt="FastAPI"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/flask-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/flask-light.svg"><img src="./assets/badges/flask-dark.svg" height="32" alt="Flask"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/postgresql-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/postgresql-light.svg"><img src="./assets/badges/postgresql-dark.svg" height="32" alt="PostgreSQL"></picture>
@@ -68,7 +68,7 @@
 </p>
 
 <p>
-<strong>Infrastructure</strong><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-labels/infrastructure-light.svg"><img src="./assets/stack-labels/infrastructure-dark.svg" height="20" alt="Infrastructure"></picture><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/docker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/docker-light.svg"><img src="./assets/badges/docker-dark.svg" height="32" alt="Docker"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/kubernetes-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/kubernetes-light.svg"><img src="./assets/badges/kubernetes-dark.svg" height="32" alt="Kubernetes"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/apachekafka-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/apachekafka-light.svg"><img src="./assets/badges/apachekafka-dark.svg" height="32" alt="Apache Kafka"></picture>
@@ -78,7 +78,7 @@
 </p>
 
 <p>
-<strong>Web & tooling</strong><br>
+<picture><source media="(prefers-color-scheme: light)" srcset="./assets/stack-labels/web-tooling-light.svg"><img src="./assets/stack-labels/web-tooling-dark.svg" height="20" alt="Web &amp; tooling"></picture><br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/nextdotjs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/nextdotjs-light.svg"><img src="./assets/badges/nextdotjs-dark.svg" height="32" alt="Next.js"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/react-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/react-light.svg"><img src="./assets/badges/react-dark.svg" height="32" alt="React"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/tailwindcss-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/tailwindcss-light.svg"><img src="./assets/badges/tailwindcss-dark.svg" height="32" alt="Tailwind CSS"></picture>
