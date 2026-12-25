@@ -416,10 +416,12 @@ def graph_card(theme, font, snap: Snapshot) -> str:
     anchor = start - timedelta(days=(start.weekday() + 1) % 7)
     last = snap.end + timedelta(days=(5 - snap.end.weekday()) % 7)
     weeks = ((last - anchor).days + 1) // 7
-    left, top, gap = 46, 182, 4
-    step = (WIDTH - left + gap) / weeks
-    cell = round(step - gap, 3)
-    footer_top = round(top + 7 * step - gap) + 18
+    left, top = 46, 182
+    width, height, gap_x, gap_y, radius = 18, 10, 5, 4, 2
+    scale = min(1, (WIDTH - left) / (weeks * width + (weeks - 1) * gap_x))
+    step_x, step_y = (width + gap_x) * scale, (height + gap_y) * scale
+    cell_width, cell_height = width * scale, height * scale
+    footer_top = round(top + 6 * step_y + cell_height) + 18
     footer_baseline = footer_top + 12
     s = SVG(footer_baseline + 19, theme, font, "Contribution activity", desc)
     s.label(0, 18, "Rolling 365 days", 15, theme["muted"])
@@ -436,14 +438,14 @@ def graph_card(theme, font, snap: Snapshot) -> str:
 
     s.label(0, 139, "Last six calendar months", 18, weight=600)
     for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        s.label(0, top + weekday * step + cell / 2 + 5, label, 15, theme["muted"])
+        s.label(0, top + weekday * step_y + cell_height / 2 + 5, label, 15, theme["muted"])
     for day in date_range(anchor, last):
         week, weekday = divmod((day - anchor).days, 7)
-        x, y = round(left + week * step, 3), round(top + weekday * step, 3)
+        x, y = round(left + week * step_x, 3), round(top + weekday * step_y, 3)
         in_range = start <= day <= snap.end
         if in_range and day.day == 1:
             # Center each month over its first week, keeping the last label in bounds.
-            label_x = min(x + cell / 2, WIDTH - 16)
+            label_x = min(x + cell_width / 2, WIDTH - 16)
             s.label(label_x, top - 12, day.strftime("%b"), 16,
                     theme["muted"], align="center")
         if in_range:
@@ -451,7 +453,7 @@ def graph_card(theme, font, snap: Snapshot) -> str:
             fill = theme["levels"][level]
         else:
             fill = theme["calendar_padding"]
-        s.rect(x, y, cell, cell, fill, 2,
+        s.rect(x, y, round(cell_width, 3), round(cell_height, 3), fill, round(radius * scale, 3),
                theme["muted"] if day == snap.end else None)
 
     status = (f"{start:%d %b %Y} - {snap.end:%d %b %Y} UTC"

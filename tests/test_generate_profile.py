@@ -191,19 +191,24 @@ class TestConsoleLayout(unittest.TestCase):
             self.assertIsNotNone(days[-1].get("stroke"))
             xs = sorted({float(cell.get("x")) for cell in grid})
             ys = sorted({float(cell.get("y")) for cell in grid})
-            size = float(grid[0].get("width"))
+            width, height = (float(grid[0].get(axis)) for axis in ("width", "height"))
+            scale = width / 18
+            self.assertAlmostEqual(width / height, 1.8, places=3)
+            self.assertAlmostEqual(float(grid[0].get("rx")), 2 * scale, delta=.002)
             self.assertEqual(len(xs), 26)
             self.assertEqual(len(ys), 7)
-            for axis in (xs, ys):
+            for axis, size, gap in ((xs, width, 5), (ys, height, 4)):
                 for left, right in zip(axis, axis[1:]):
-                    self.assertAlmostEqual(right - left - size, 4, delta=.002)
-            self.assertAlmostEqual(xs[-1] + size, 600, delta=.002)
-            self.assertAlmostEqual(float(legend[0].get("y")) - ys[-1] - size, 18, delta=.5)
+                    self.assertAlmostEqual(right - left - size, gap * scale, delta=.002)
+            self.assertAlmostEqual(xs[-1] + width, 600, delta=.002)
+            self.assertAlmostEqual(float(legend[0].get("y")) - ys[-1] - height, 18, delta=.5)
             for i, cell in enumerate(grid):
                 week, weekday = divmod(i, 7)
                 self.assertEqual((float(cell.get("x")), float(cell.get("y"))),
                                  (xs[week], ys[weekday]))
-                self.assertEqual(cell.get("width"), cell.get("height"))
+                self.assertEqual(float(cell.get("width")), width)
+                self.assertEqual(float(cell.get("height")), height)
+                self.assertEqual(cell.get("rx"), grid[0].get("rx"))
 
     def test_heatmap_month_boundaries(self):
         for end, start in (
