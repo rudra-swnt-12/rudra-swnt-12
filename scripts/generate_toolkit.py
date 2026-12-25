@@ -79,8 +79,8 @@ def mobile_toolkit(width, font, label_font, theme, palette, assets):
             x += item_width + gap
         y += 30
 
-    # Remove the final category gap so the space before Statistics stays unchanged.
-    svg = SVG(y - 14, theme, label_font, "Technical Stack", description(MOBILE_CATEGORIES), width=width)
+    # Keep the final 14 px as mobile-only separation before Statistics.
+    svg = SVG(y, theme, label_font, "Technical Stack", description(MOBILE_CATEGORIES), width=width)
     for label, baseline in labels:
         svg.label(0, baseline, label, LABEL_SIZE, weight=500)
     svg.font = font
