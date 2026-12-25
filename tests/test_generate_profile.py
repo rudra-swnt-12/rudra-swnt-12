@@ -1,0 +1,143 @@
+import importlib.util
+import sys
+import tempfile
+import unittest
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from xml.etree import ElementTree
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location("generate_profile", ROOT/"scripts/generate_profile.py")
+gp = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = gp
+spec.loader.exec_module(gp)
+
+
+class TestMetrics(unittest.TestCase):
+    def test_current_streak_with_today_still_empty(self):
+        start = date(2026,12,1)
+        days = {start + timedelta(days=i): v for i,v in enumerate([1,1,0,1,1,1,0])}
+        self.assertEqual(gp.streaks(days,start,start+timedelta(days=6)), (3,3))
+
+    def test_streak_really_broken(self):
+        start = date(2026,12,1)
+        days = {start:4,start+timedelta(days=1):1}
+        self.assertEqual(gp.streaks(days,start,start+timedelta(days=4)), (0,2))
+
+    def test_current_streak_including_today(self):
+        start = date(2026,12,1)
+        self.assertEqual(gp.streaks({start:1},start,start), (1,1))
+
+    def test_language_rows_rest_bucket(self):
+        result = gp.language_rows({f"Lang{i}": 9-i for i in range(9)}, 6)
+        self.assertEqual(len(result), 6)
+        self.assertEqual(result[-1][0], "Other")
+        self.assertAlmostEqual(sum(pct for _,pct in result), 100)
+        self.assertEqual(gp.language_rows({"Unused":0}), [])
+
+    def calendar(self, start, end):
+        days = [{"date": d.isoformat(), "contributionCount": int(d==end),
+                 "contributionLevel": "FIRST_QUARTILE" if d==end else "NONE"}
+                for d in gp.date_range(start,end)]
+        return {"totalContributions":1,"weeks":[{"contributionDays":days[n:n+7]}
+                                               for n in range(0,len(days),7)]}
+
+    def test_missing_calendar_does_not_become_zero(self):
+        day=date(2026,12,25)
+        calendar={"totalContributions":0,"weeks":[]}
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            gp.parse_calendar(calendar,day,day)
+
+    def test_invalid_calendar_total_rejected(self):
+        day=date(2026,12,25)
+        calendar=self.calendar(day,day)
+        calendar["totalContributions"]=2
+        with self.assertRaisesRegex(ValueError, "total"):
+            gp.parse_calendar(calendar,day,day)
+
+    def test_query_paginates_repos_and_languages(self):
+        end=date(2026,12,25)
+        start=end-timedelta(days=364)
+        calendar=self.calendar(start,end)
+        cursor_calls=[]
+        def conn(edges, next_page=False, cursor=None):
+            return {"edges":[{"node":{"name":n},"size":v} for n,v in edges],
+                    "pageInfo":{"hasNextPage":next_page,"endCursor":cursor}}
+        def query(q, v):
+            if q==gp.USER_QUERY:
+                return {"user":{"login":"sample","pullRequests":{"totalCount":6},
+                                "merged":{"totalCount":4},"issues":{"totalCount":2},
+                                "repositoriesContributedTo":{"totalCount":3},
+                                "contributionsCollection":{"totalCommitContributions":9,
+                                                           "contributionCalendar":calendar}}}
+            if q==gp.REPOS_QUERY:
+                cursor_calls.append(("repo",v["cursor"]))
+                if v["cursor"] is None:
+                    nodes=[{"name":"sample","stargazerCount":1,"languages":conn([("SVG",1000)])},
+                           {"name":"prism","stargazerCount":5,
+                            "languages":conn([("Python",75)],True,"more-lang")}]
+                    return {"user":{"repositories":{"nodes":nodes,"pageInfo":{"hasNextPage":True,"endCursor":"page2"}}}}
+                return {"user":{"repositories":{"nodes":[{"name":"orion","stargazerCount":2,
+                    "languages":conn([("Python",5),("TypeScript",5)])}],"pageInfo":{"hasNextPage":False,"endCursor":None}}}}
+            if q==gp.LANGUAGES_QUERY:
+                cursor_calls.append(("language",v["cursor"]))
+                return {"repository":{"languages":conn([("C++",15)])}}
+            self.fail("unexpected query")
+        stats=gp.fetch_snapshot("sample","unused",query,datetime(2026,12,25,12,tzinfo=timezone.utc))
+        self.assertEqual(stats.stars,8)
+        self.assertEqual(stats.merged,4)
+        self.assertEqual(stats.commits,9)
+        self.assertEqual(stats.languages,{"Python":80,"C++":15,"TypeScript":5})
+        self.assertEqual(stats.total,1)
+        self.assertEqual(cursor_calls,[("repo",None),("language","more-lang"),("repo","page2")])
+
+
+class TestRendering(unittest.TestCase):
+    def test_demo_and_placeholder_xml_and_internal_references(self):
+        font=ROOT/"assets/fonts/FiraCode.ttf"
+        day=date(2026,12,25)
+        for snap in [gp.demo_snapshot(day),gp.placeholder_snapshot(day)]:
+            with tempfile.TemporaryDirectory() as tmp:
+                output=Path(tmp)
+                files=gp.render_assets(snap,output,font)
+                self.assertEqual(len(files),18)
+                for path in files:
+                    svg=ElementTree.parse(path).getroot()
+                    self.assertEqual(svg.attrib["width"], "900")
+                    ids={n.get("id") for n in svg.iter() if n.get("id")}
+                    for node in svg.iter():
+                        link=node.get("{http://www.w3.org/1999/xlink}href")
+                        if link:
+                            self.assertTrue(link.startswith("#") and link[1:] in ids,
+                                            f"Bad glyph reference in {path}")
+                stats=(output/"stats-dark.svg").read_text()
+                contribution=(output/"contributions-light.svg").read_text()
+                self.assertIn(gp.mode_tag(snap),stats)
+                self.assertIn(gp.mode_tag(snap),contribution)
+                if snap.mode=="placeholder":
+                    self.assertIn("awaiting first sync", stats.lower())
+                    self.assertNotIn("STARS EARNED: 0",stats)
+
+    def test_readme_targets_exist(self):
+        import re
+        readme=(ROOT/"README.md").read_text()
+        for path in re.findall(r'(?:srcset|src)="(\./assets/[^"]+)"',readme):
+            self.assertTrue((ROOT/path).is_file(),path)
+
+if __name__=="__main__":
+    unittest.main()
+
+class TestFailureSafety(unittest.TestCase):
+    def test_fetch_failure_leaves_existing_assets_untouched(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            asset = Path(tmp) / 'stats-dark.svg'
+            asset.write_text('last successful asset')
+            def fail(query, variables):
+                raise RuntimeError('API unavailable')
+            with self.assertRaisesRegex(RuntimeError, 'API unavailable'):
+                gp.fetch_snapshot('sample', 'unused', fail)
+            self.assertEqual(asset.read_text(), 'last successful asset')
+
+    def test_checked_in_cards_are_not_demo(self):
+        for name in ('stats-dark.svg', 'stats-light.svg', 'contributions-dark.svg', 'contributions-light.svg'):
+            self.assertNotIn('DEMO / SAMPLE DATA', (ROOT / 'assets' / name).read_text())

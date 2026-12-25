@@ -10,21 +10,98 @@
 💬 ᴀsᴋ ᴍᴇ ᴀʙᴏᴜᴛ ᴍᴀᴄʜɪɴᴇ ʟᴇᴀʀɴɪɴɢ, ᴅᴇᴇᴘ ʟᴇᴀʀɴɪɴɢ, ɢᴇɴᴇʀᴀᴛɪᴠᴇ ᴀɪ, ᴀɢᴇɴᴛɪᴄ ᴀɪ, ᴀɴᴅ sʏsᴛᴇᴍ ᴅᴇsɪɢɴ. <br>
 ⚡ ғᴜɴ ғᴀᴄᴛ: ɪ’ᴠᴇ ᴘʟᴀʏᴇᴅ ɢᴜɪᴛᴀʀ ᴀᴛ ᴇᴠᴇɴᴛs. <br>
 
-
 ## 🌐 sᴏᴄɪᴀʟs:
-[![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/https://www.instagram.com/rudra.swnt28?avpt=MTJ0OGFtZWNtYnd2aQ%3D%3D&utm_source=qr) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white)](https://linkedin.com/in/https://www.linkedin.com/in/rudra-sawant-ba4031325/) [![Pinterest](https://img.shields.io/badge/Pinterest-%23E60023.svg?logo=Pinterest&logoColor=white)](https://pinterest.com/https://pin.it/76VR9QjM3) [![Reddit](https://img.shields.io/badge/Reddit-%23FF4500.svg?logo=Reddit&logoColor=white)](https://reddit.com/user/https://www.reddit.com/u/RandomNo_Buddy_8041/s/ds4NrTz2iA) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/https://x.com/rudra_vs28?s=11) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:rudrasawnt12@gmail.com) 
 
-# 💻 ᴛᴇᴄʜ sᴛᴀᴄᴋ:
-![C](https://img.shields.io/badge/c-%2300599C.svg?style=flat&logo=c&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=flat&logo=c%2B%2B&logoColor=white) ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=flat&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat&logo=javascript&logoColor=%23F7DF1E) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat&logo=html5&logoColor=white) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=flat&logo=markdown&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=flat&logo=python&logoColor=ffdd54) ![Bash Script](https://img.shields.io/badge/bash_script-%23121011.svg?style=flat&logo=gnu-bash&logoColor=white) ![PowerShell](https://img.shields.io/badge/PowerShell-%235391FE.svg?style=flat&logo=powershell&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=flat&logo=amazon-aws&logoColor=white) ![Heroku](https://img.shields.io/badge/heroku-%23430098.svg?style=flat&logo=heroku&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=flat&logo=vercel&logoColor=white) ![Azure](https://img.shields.io/badge/azure-%230072C6.svg?style=flat&logo=microsoftazure&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi) ![Flask](https://img.shields.io/badge/flask-%23000.svg?style=flat&logo=flask&logoColor=white) ![Jinja](https://img.shields.io/badge/jinja-white.svg?style=flat&logo=jinja&logoColor=black) ![OpenCV](https://img.shields.io/badge/opencv-%23white.svg?style=flat&logo=opencv&logoColor=white) ![React](https://img.shields.io/badge/react-%2320232a.svg?style=flat&logo=react&logoColor=%2361DAFB) ![Streamlit](https://img.shields.io/badge/Streamlit-%23FE4B4B.svg?style=flat&logo=streamlit&logoColor=white) ![Apache Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?style=flat&logo=Apache%20Airflow&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-a08021?style=flat&logo=firebase&logoColor=ffcd34) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=flat&logo=mongodb&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=flat&logo=sqlite&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=flat&logo=Canva&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=flat&logo=figma&logoColor=white) ![Framer](https://img.shields.io/badge/Framer-black?style=flat&logo=framer&logoColor=blue) ![Keras](https://img.shields.io/badge/Keras-%23D00000.svg?style=flat&logo=Keras&logoColor=white) ![Matplotlib](https://img.shields.io/badge/Matplotlib-%23ffffff.svg?style=flat&logo=Matplotlib&logoColor=black) ![mlflow](https://img.shields.io/badge/mlflow-%23d9ead3.svg?style=flat&logo=numpy&logoColor=blue) ![NumPy](https://img.shields.io/badge/numpy-%23013243.svg?style=flat&logo=numpy&logoColor=white) ![Pandas](https://img.shields.io/badge/pandas-%23150458.svg?style=flat&logo=pandas&logoColor=white) ![Plotly](https://img.shields.io/badge/Plotly-%233F4F75.svg?style=flat&logo=plotly&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=flat&logo=PyTorch&logoColor=white) ![scikit-learn](https://img.shields.io/badge/scikit--learn-%23F7931E.svg?style=flat&logo=scikit-learn&logoColor=white) ![Scipy](https://img.shields.io/badge/SciPy-%230C55A5.svg?style=flat&logo=scipy&logoColor=%white) ![TensorFlow](https://img.shields.io/badge/TensorFlow-%23FF6F00.svg?style=flat&logo=TensorFlow&logoColor=white) ![GitHub Actions](https://img.shields.io/badge/github%20actions-%232671E5.svg?style=flat&logo=githubactions&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=flat&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=flat&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=flat&logo=docker&logoColor=white) ![Notion](https://img.shields.io/badge/Notion-%23000000.svg?style=flat&logo=notion&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat&logo=postman&logoColor=white) ![Arduino](https://img.shields.io/badge/-Arduino-00979D?style=flat&logo=Arduino&logoColor=white) ![Power Bi](https://img.shields.io/badge/power_bi-F2C811?style=flat&logo=powerbi&logoColor=black) ![Adobe Illustrator](https://img.shields.io/badge/adobe%20illustrator-%23FF9A00.svg?style=flat&logo=adobe%20illustrator&logoColor=white) ![Jira](https://img.shields.io/badge/jira-%230A0FFF.svg?style=flat&logo=jira&logoColor=white) ![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=flat&logo=kubernetes&logoColor=white) ![Grafana](https://img.shields.io/badge/grafana-%23F46800.svg?style=flat&logo=grafana&logoColor=white) ![Apache Hadoop](https://img.shields.io/badge/Apache%20Hadoop-66CCFF?style=flat&logo=apachehadoop&logoColor=black) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=flat&logo=node.js&logoColor=white) ![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=flat&logo=tailwind-css&logoColor=white) ![Three js](https://img.shields.io/badge/threejs-black?style=flat&logo=three.js&logoColor=white) ![WebGL](https://img.shields.io/badge/WebGL-990000?logo=webgl&logoColor=white&style=flat)
-# 📊 ɢɪᴛʜᴜʙ sᴛᴀᴛs:
-![](https://github-readme-stats.shion.dev/api?username=rudra-swnt-12&theme=dark&hide_border=false&include_all_commits=true&count_private=true)<br/>
-![](https://streak-stats.demolab.com/?user=rudra-swnt-12&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=rudra-swnt-12&theme=dark&hide_border=false&include_all_commits=true&count_private=true&layout=compact)
+[LinkedIn](https://www.linkedin.com/in/rudra-sawant-ba4031325/) · [Email](mailto:rudrasawnt12@gmail.com) · [Instagram](https://www.instagram.com/rudra.swnt28/) · [X](https://x.com/rudra_vs28) · [Pinterest](https://pin.it/76VR9QjM3) · [Reddit](https://www.reddit.com/u/RandomNo_Buddy_8041/)
 
-### ✍️ ʀᴀɴᴅᴏᴍ ᴅᴇᴠ Qᴜᴏᴛᴇ
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=merko)
+## 💻 ᴛᴇᴄʜ sᴛᴀᴄᴋ:
 
----
-[![](https://visitcount.itsvg.in/api?id=rudra-swnt-12&icon=0&color=0)](https://visitcount.itsvg.in)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg">
+  <img alt="Technical stack overview: languages, machine learning, data science, MLOps, backend and development tools." src="./assets/stack-dark.svg" width="900">
+</picture>
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+<details>
+<summary><b>Languages</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-languages-light.svg">
+  <img alt="Python, C++, Bash, Markdown" src="./assets/stack-languages-dark.svg" width="900">
+</picture>
+
+</details>
+
+<details>
+<summary><b>AI / Machine Learning</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-machine-learning-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-machine-learning-light.svg">
+  <img alt="PyTorch, TensorFlow, scikit-learn, OpenCV, NumPy, Pandas" src="./assets/stack-machine-learning-dark.svg" width="900">
+</picture>
+
+</details>
+
+<details>
+<summary><b>AI / Data Science</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-agentic-ai-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-agentic-ai-light.svg">
+  <img alt="Keras, SciPy, Matplotlib, Plotly" src="./assets/stack-agentic-ai-dark.svg" width="900">
+</picture>
+
+</details>
+
+<details>
+<summary><b>MLOps / Infrastructure</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-mlops-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-mlops-light.svg">
+  <img alt="Docker, MLflow, GitHub Actions, Kubernetes" src="./assets/stack-mlops-dark.svg" width="900">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Backend / Data</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-backend-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-backend-light.svg">
+  <img alt="FastAPI, Flask, SQLite, MongoDB" src="./assets/stack-backend-dark.svg" width="900">
+</picture>
+
+</details>
+
+<details>
+<summary><b>Development Tools</b></summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-development-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stack-development-light.svg">
+  <img alt="React, Tailwind CSS, Git, GitHub" src="./assets/stack-development-dark.svg" width="900">
+</picture>
+
+</details>
+
+## 📊 ɢɪᴛʜᴜʙ sᴛᴀᴛs:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
+  <img alt="GitHub public-view statistics and language distribution. Generated from the GitHub API." src="./assets/stats-dark.svg" width="900">
+</picture>
+
+## 📈 ᴄᴏɴᴛʀɪʙᴜᴛɪᴏɴ ᴀᴄᴛɪᴠɪᴛʏ:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg">
+  <img alt="Rolling 365-day contribution calendar, total contributions, streaks and active days." src="./assets/contributions-dark.svg" width="900">
+</picture>
+
+[View contribution activity on GitHub](https://github.com/rudra-swnt-12?tab=overview)
