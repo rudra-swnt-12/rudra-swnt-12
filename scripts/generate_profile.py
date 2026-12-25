@@ -32,11 +32,13 @@ THEMES = {
     "dark": {
         "border": "#30363D", "text": "#E6EDF3", "muted": "#8B949E",
         "accent": "#F7931E",
+        "calendar_padding": "#191E24",
         "levels": ["#21262D", "#633C19", "#A85B13", "#D97706", "#F7931E"],
     },
     "light": {
         "border": "#D0D7DE", "text": "#24292F", "muted": "#57606A",
         "accent": "#A94F00",
+        "calendar_padding": "#DDE4EB",
         "levels": ["#EAEFF4", "#FBE1B7", "#F5B968", "#E58220", "#B35A08"],
     },
 }
@@ -411,10 +413,18 @@ def graph_card(theme, font, snap: Snapshot) -> str:
         f"{name}: {display_number(value)}" for name, value in metrics
     )
     desc += f"; Six-month calendar: {start.isoformat()} to {snap.end.isoformat()} UTC"
-    s = SVG(320, theme, font, "Contribution activity", desc)
+    anchor = start - timedelta(days=(start.weekday() + 1) % 7)
+    last = snap.end + timedelta(days=(5 - snap.end.weekday()) % 7)
+    weeks = ((last - anchor).days + 1) // 7
+    left, top, gap = 46, 182, 4
+    step = (WIDTH - left + gap) / weeks
+    cell = round(step - gap, 3)
+    footer_top = round(top + 7 * step - gap) + 18
+    footer_baseline = footer_top + 12
+    s = SVG(footer_baseline + 19, theme, font, "Contribution activity", desc)
     s.label(0, 18, "Rolling 365 days", 15, theme["muted"])
     for i, (name, value) in enumerate(metrics):
-        x = (0, 179, 326, 473)[i]
+        x = (0, 168, 326, 484)[i]
         size = 44 if i == 0 else 34
         number = display_number(value)
         s.label(x, 63, number, size, theme["accent"], 600)
@@ -422,29 +432,35 @@ def graph_card(theme, font, snap: Snapshot) -> str:
         if i and value is not None:
             advance = sum(font.glyph(char, 600)[2] for char in number)
             s.label(x + advance * size / font.units + 5, 63, "d", 16, theme["muted"])
-    s.line(156, 31, 156, 88)
+    s.line(146, 31, 146, 88)
 
-    s.label(0, 125, "Last six calendar months", 18, weight=600)
-    anchor = start - timedelta(days=(start.weekday() + 1) % 7)
-    step, cell, left, top = 19, 15, 46, 168
+    s.label(0, 139, "Last six calendar months", 18, weight=600)
     for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
-        s.label(0, top + weekday * step + 12, label, 15, theme["muted"])
-    for day in date_range(start, snap.end):
+        s.label(0, top + weekday * step + cell / 2 + 5, label, 15, theme["muted"])
+    for day in date_range(anchor, last):
         week, weekday = divmod((day - anchor).days, 7)
-        x = left + week * step
-        if day.day == 1:
-            s.label(x, top - 12, day.strftime("%b"), 16, theme["muted"])
-        level = snap.levels[day] if snap.mode != "placeholder" else 0
-        s.rect(x, top + weekday * step, cell, cell, theme["levels"][level], 2,
+        x, y = round(left + week * step, 3), round(top + weekday * step, 3)
+        in_range = start <= day <= snap.end
+        if in_range and day.day == 1:
+            # Center each month over its first week, keeping the last label in bounds.
+            label_x = min(x + cell / 2, WIDTH - 16)
+            s.label(label_x, top - 12, day.strftime("%b"), 16,
+                    theme["muted"], align="center")
+        if in_range:
+            level = snap.levels[day] if snap.mode != "placeholder" else 0
+            fill = theme["levels"][level]
+        else:
+            fill = theme["calendar_padding"]
+        s.rect(x, y, cell, cell, fill, 2,
                theme["muted"] if day == snap.end else None)
 
     status = (f"{start:%d %b %Y} - {snap.end:%d %b %Y} UTC"
               if snap.mode == "live" else mode_tag(snap))
-    s.label(0, 308, status, 15, theme["muted"])
-    s.label(425, 308, "Less", 15, theme["muted"])
+    s.label(0, footer_baseline, status, 15, theme["muted"])
+    s.label(425, footer_baseline, "Less", 15, theme["muted"])
     for i, color in enumerate(theme["levels"]):
-        s.rect(471 + i * 17, 296, 13, 13, color, 2)
-    s.label(599, 308, "More", 15, theme["muted"], 400, "right")
+        s.rect(471 + i * 17, footer_top, 13, 13, color, 2)
+    s.label(599, footer_baseline, "More", 15, theme["muted"], 400, "right")
     return s.finish()
 
 

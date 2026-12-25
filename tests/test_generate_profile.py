@@ -174,25 +174,36 @@ class TestConsoleLayout(unittest.TestCase):
             svg = ElementTree.fromstring(gp.graph_card(theme, font, snapshot))
             rectangles = svg.findall('{http://www.w3.org/2000/svg}rect')
             expected = list(gp.date_range(date(2026, 7, 1), snapshot.end))
-            days, legend = rectangles[:len(expected)], rectangles[len(expected):]
-            self.assertEqual(len(legend), 5)
-            self.assertEqual([cell.get('fill') for cell in legend], theme['levels'])
+            grid, legend = rectangles[:-5], rectangles[-5:]
+            days = [cell for cell in grid if cell.get("fill") != theme["calendar_padding"]]
+            self.assertNotIn(theme["calendar_padding"], theme["levels"])
+            self.assertEqual([cell.get("fill") for cell in legend], theme["levels"])
             self.assertEqual(
-                [cell.get('fill') for cell in days],
-                [theme['levels'][snapshot.levels[day]] for day in expected],
+                [cell.get("fill") for cell in days],
+                [theme["levels"][snapshot.levels[day]] for day in expected],
             )
-            self.assertEqual(sum(cell.get('stroke') is not None for cell in days), 1)
-            self.assertIsNotNone(days[-1].get('stroke'))
-            self.assertEqual(len({cell.get("y") for cell in days}), 7)
-            self.assertEqual(len({cell.get("x") for cell in days}), 26)
-            anchor = date(2026, 6, 28)
-            for day, cell in zip(expected, days, strict=True):
-                week, weekday = divmod((day - anchor).days, 7)
-                self.assertEqual((int(cell.get("x")), int(cell.get("y"))),
-                                 (46 + 19 * week, 168 + 19 * weekday))
+            self.assertEqual(len(grid), 26 * 7)
+            for cell in grid[:3] + grid[-1:]:
+                self.assertEqual(cell.get("fill"), theme["calendar_padding"])
+                self.assertIsNone(cell.get("stroke"))
+            self.assertEqual(len(grid) - len(days), 4)
+            self.assertEqual(sum(cell.get("stroke") is not None for cell in days), 1)
+            self.assertIsNotNone(days[-1].get("stroke"))
+            xs = sorted({float(cell.get("x")) for cell in grid})
+            ys = sorted({float(cell.get("y")) for cell in grid})
+            size = float(grid[0].get("width"))
+            self.assertEqual(len(xs), 26)
+            self.assertEqual(len(ys), 7)
+            for axis in (xs, ys):
+                for left, right in zip(axis, axis[1:]):
+                    self.assertAlmostEqual(right - left - size, 4, delta=.002)
+            self.assertAlmostEqual(xs[-1] + size, 600, delta=.002)
+            self.assertAlmostEqual(float(legend[0].get("y")) - ys[-1] - size, 18, delta=.5)
+            for i, cell in enumerate(grid):
+                week, weekday = divmod(i, 7)
+                self.assertEqual((float(cell.get("x")), float(cell.get("y"))),
+                                 (xs[week], ys[weekday]))
                 self.assertEqual(cell.get("width"), cell.get("height"))
-            self.assertTrue(all(float(cell.get('x')) + int(cell.get('width')) <= 600 for cell in days))
-
 
     def test_heatmap_month_boundaries(self):
         for end, start in (
