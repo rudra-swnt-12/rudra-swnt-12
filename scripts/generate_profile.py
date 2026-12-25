@@ -15,6 +15,7 @@ import tempfile
 import time
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from math import ceil
 from pathlib import Path
 from typing import Callable
 from urllib.error import HTTPError, URLError
@@ -22,11 +23,14 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH = 600
+# The native paragraph and break set the section gap; this is the optical image tail.
+SECTION_TAIL = 3
 WIDE_CONTRIBUTION_WIDTH = 661
 EXTENDED_CONTRIBUTION_WIDTH = 782
 # The annotated target spans 1.196 times the previous grid, measured from its left edge.
@@ -356,6 +360,22 @@ def text_width(font, text, size, weight=400):
     return sum(font.glyph(char, weight)[2] for char in text) * size / font.units
 
 
+def text_bottom(font, text, baseline, size, weight=400):
+    """Locate the lowest painted glyph for optical section spacing."""
+    glyphs = font.sets[weight]
+    bottom = 0
+    for char in set(text):
+        pen = BoundsPen(glyphs)
+        glyphs[font.cmap.get(ord(char), font.cmap[ord("?")])].draw(pen)
+        if pen.bounds is not None:
+            bottom = min(bottom, pen.bounds[1])
+    return baseline - bottom * size / font.units
+
+
+def section_canvas_height(visible_bottom):
+    return ceil(visible_bottom + SECTION_TAIL)
+
+
 def column_positions(widths, content_width):
     """Spread the measured column bounds with equal space between them."""
     gap = max(0, (content_width - sum(widths)) / (len(widths) - 1))
@@ -385,7 +405,10 @@ def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
     legend_rows = max(1, (len(rows) + 1) // 2)
     legend_height = 28 + (legend_rows - 1) * 31
     content_height = 341 + legend_height
-    s = SVG(content_height + 24, theme, font, "GitHub statistics and language usage", desc, width=canvas_width)
+    status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
+    status_y = content_height - 8
+    height = section_canvas_height(text_bottom(font, status, status_y, 15))
+    s = SVG(height, theme, font, "GitHub statistics and language usage", desc, width=canvas_width)
     widths = [
         max(
             max(text_width(font, display_number(value), 35, 600),
@@ -418,8 +441,7 @@ def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
             s.label(lx + legend_column, ly, f"{pct:.1f}%", 17, theme["muted"], 400, "right")
     else:
         s.label(0, 332, "No language data available.", 17, theme["muted"])
-    status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
-    s.label(0, content_height - 8, status, 15, theme["muted"])
+    s.label(0, status_y, status, 15, theme["muted"])
     return s.finish()
 
 

@@ -1,14 +1,17 @@
+<p>
 <picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="./assets/intro/greeting-light-static.svg">
   <source media="(prefers-reduced-motion: reduce)" srcset="./assets/intro/greeting-dark-static.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/intro/greeting-light.svg">
   <img src="./assets/intro/greeting-dark.svg" alt="Hello, I'm Rudra Sawant. Never quite done.">
 </picture>
+</p>
 
 <br>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/about-me-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/about-me-light.svg"><img alt="About Me" src="./assets/headings/about-me-dark.svg" height="32"></picture>
 
+<p>
 <picture>
   <source media="(min-width: 1260px) and (prefers-color-scheme: dark)" srcset="./assets/intro/about-paragraph-dark-extended.svg">
   <source media="(min-width: 1260px)" srcset="./assets/intro/about-paragraph-light-extended.svg">
@@ -19,6 +22,7 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/intro/about-paragraph-light-wide.svg">
   <img src="./assets/intro/about-paragraph-dark-wide.svg" alt="Somewhere between side projects and rabbit holes. Currently spending most of my time building things and contributing to open source.">
 </picture>
+</p>
 
 <br>
 
@@ -32,6 +36,7 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/technical-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/technical-stack-light.svg"><img alt="Technical Stack" src="./assets/headings/technical-stack-dark.svg" height="32"></picture>
 
+<p>
 <picture>
   <source media="(min-width: 1260px) and (prefers-color-scheme: dark)" srcset="./assets/toolkit-dark-extended.svg">
   <source media="(min-width: 1260px)" srcset="./assets/toolkit-light-extended.svg">
@@ -42,11 +47,13 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/toolkit-light-wide.svg">
   <img src="./assets/toolkit-dark-wide.svg" alt="Technical Stack overview">
 </picture>
+</p>
 
 <br>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/github-statistics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/github-statistics-light.svg"><img alt="GitHub Statistics" src="./assets/headings/github-statistics-dark.svg" height="32"></picture>
 
+<p>
 <picture>
   <source media="(min-width: 1260px) and (prefers-color-scheme: dark)" srcset="./assets/stats-extended-dark.svg">
   <source media="(min-width: 1260px)" srcset="./assets/stats-extended-light.svg">
@@ -56,6 +63,7 @@
   <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg">
   <img src="./assets/stats-dark.svg" alt="GitHub activity totals and language distribution for owned public non-fork repositories">
 </picture>
+</p>
 
 <br>
 

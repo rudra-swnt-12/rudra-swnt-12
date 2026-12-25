@@ -3,6 +3,7 @@ from textwrap import wrap
 
 from generate_profile import (
     EXTENDED_CONTRIBUTION_WIDTH, ROOT, SVG, THEMES, Typeface, WIDE_CONTRIBUTION_WIDTH,
+    section_canvas_height, text_bottom,
 )
 
 GREETING = "Hello, I'm Rudra Sawant"
@@ -47,7 +48,8 @@ def greeting_svg(font, theme, animated=True):
     size = 28
     advance = font.glyph("H", 600)[2] * size / font.units
     cursor_x = len(GREETING) * advance + 3
-    svg = SVG(69, theme, font, GREETING, SUBHEADING, width=int(cursor_x + 8))
+    height = section_canvas_height(text_bottom(font, SUBHEADING, 56, 16))
+    svg = SVG(height, theme, font, GREETING, SUBHEADING, width=int(cursor_x + 8))
     if animated:
         svg.add(animation_styles())
         noise = "01+*#%?<>"
@@ -74,7 +76,9 @@ def greeting_svg(font, theme, animated=True):
 def about_svg(font, theme, width, size):
     advance = font.glyph("M", 400)[2] * size / font.units
     lines = wrap(ABOUT, width=int((width - 3) / advance), break_long_words=False, break_on_hyphens=False)
-    svg = SVG(23 * len(lines), theme, font, ABOUT, "", width=width)
+    last_baseline = 16 + 23 * (len(lines) - 1)
+    height = section_canvas_height(text_bottom(font, lines[-1], last_baseline, size))
+    svg = SVG(height, theme, font, ABOUT, "", width=width)
     for i, line in enumerate(lines):
         svg.label(0, 16 + 23 * i, line, size)
     return svg.finish()
