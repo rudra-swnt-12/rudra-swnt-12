@@ -25,6 +25,7 @@ WIDTHS = {"narrow": 308, "wide": WIDTH, "aligned": WIDE_CONTRIBUTION_WIDTH,
 BADGE_HEIGHT = 25
 BADGE_GAP = 5
 ROW_GAP = 14
+DESKTOP_SECTION_GAP = 18
 LABEL_SIZE = 16
 BADGE_TEXT_SIZE = 13
 BADGE_TEXT_X = 24
@@ -106,7 +107,7 @@ def main():
         height, labels, badges = placements(width, font, label_font)
         for name, theme in THEMES.items():
             palette = PALETTES[name]
-            svg = SVG(height, theme, label_font, "Technical Stack", description(), width=width)
+            svg = SVG(height + DESKTOP_SECTION_GAP, theme, label_font, "Technical Stack", description(), width=width)
             for label, y in labels:
                 svg.label(0, y + 18, label, LABEL_SIZE, weight=500)
             svg.font = font
