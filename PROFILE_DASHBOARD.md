@@ -55,7 +55,7 @@ artwork was not available.
 ## Preview and deployment notes
 
 The stack is a curated subset of the technologies listed in the original README;
-please review it for current accuracy. A few icons are letter placeholders.
+please review it for current accuracy. The Matplotlib icon is from Devicon under the MIT license (see `config/devicon-license.txt`).
 The checked-in cards initially show placeholders rather than sample metrics.
 The live API query and the Actions token's access must be verified with a successful
 run. API results reflect the token's visibility and GitHub's contribution rules;

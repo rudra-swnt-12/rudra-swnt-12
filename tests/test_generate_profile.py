@@ -141,3 +141,26 @@ class TestFailureSafety(unittest.TestCase):
     def test_checked_in_cards_are_not_demo(self):
         for name in ('stats-dark.svg', 'stats-light.svg', 'contributions-dark.svg', 'contributions-light.svg'):
             self.assertNotIn('DEMO / SAMPLE DATA', (ROOT / 'assets' / name).read_text())
+
+class TestLiveFailureSafety(unittest.TestCase):
+    def test_main_preserves_all_assets_when_api_fails(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            expected = {'stats-dark.svg': b'last stats', 'contributions-light.svg': b'last calendar'}
+            for name, contents in expected.items():
+                (out / name).write_bytes(contents)
+            with patch.object(sys, 'argv', ['generate_profile.py', '--out', str(out)]), \
+                 patch.dict('os.environ', {'GITHUB_TOKEN': 'test-only'}), \
+                 patch.object(gp, 'github_query', side_effect=RuntimeError('GitHub API HTTP 403')):
+                with self.assertRaisesRegex(RuntimeError, '403'):
+                    gp.main()
+            self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, expected)
+
+    def test_graphql_errors_reject_partial_data(self):
+        import io
+        from unittest.mock import patch
+        response = io.BytesIO(b'{"data":{"user":{}},"errors":[{"message":"denied"}]}')
+        with patch.object(gp, 'urlopen', return_value=response):
+            with self.assertRaisesRegex(RuntimeError, 'GraphQL returned errors'):
+                gp.github_query('test-only', 'query', {})

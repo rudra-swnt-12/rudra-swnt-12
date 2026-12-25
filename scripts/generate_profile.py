@@ -322,7 +322,10 @@ class SVG:
 
     def logo(self, x, y, size, name, icon, icons, color=None):
         color = color or self.theme["accent"]
-        if icon in icons:
+        if icon == "matplotlib":
+            svg = (ROOT / "config/matplotlib.svg").read_text(encoding="utf-8")
+            self.add(svg.replace("<svg ", f'<svg x="{x}" y="{y}" width="{size}" height="{size}" ', 1))
+        elif icon in icons:
             self.add(f'<path d="{icons[icon]}" transform="translate({x} {y}) scale({size/24:.6f})" fill="{color}"/>')
         else:
             letter = {"SQL":"DB","LangGraph":"LG","LlamaIndex":"LI","RAG":"R","pgvector":"PG"}.get(name, name[:2].upper())

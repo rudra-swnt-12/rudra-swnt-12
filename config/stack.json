@@ -60,19 +60,19 @@
     "items": [
       [
         "Keras",
-        ""
+        "keras"
       ],
       [
         "SciPy",
-        ""
+        "scipy"
       ],
       [
         "Matplotlib",
-        ""
+        "matplotlib"
       ],
       [
         "Plotly",
-        ""
+        "plotly"
       ]
     ]
   },
@@ -95,7 +95,7 @@
       ],
       [
         "Kubernetes",
-        ""
+        "kubernetes"
       ]
     ]
   },
@@ -110,7 +110,7 @@
       ],
       [
         "Flask",
-        ""
+        "flask"
       ],
       [
         "SQLite",
@@ -118,7 +118,7 @@
       ],
       [
         "MongoDB",
-        ""
+        "mongodb"
       ]
     ]
   },
