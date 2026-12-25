@@ -365,7 +365,8 @@ def stats_card(theme, font, snap: Snapshot) -> str:
         desc += "; Languages: " + ", ".join(f"{name} {pct:.1f}%" for name, pct in rows)
     legend_rows = max(1, (len(rows) + 1) // 2)
     legend_height = 28 + (legend_rows - 1) * 31
-    s = SVG(341 + legend_height, theme, font, "GitHub statistics and language usage", desc)
+    content_height = 341 + legend_height
+    s = SVG(content_height + 24, theme, font, "GitHub statistics and language usage", desc)
     for i, (name, value, context) in enumerate(metrics):
         x, y = (i % 3) * 201, (i // 3) * 105
         s.label(x, y + 36, display_number(value), 35, theme["accent"], 600)
@@ -390,7 +391,7 @@ def stats_card(theme, font, snap: Snapshot) -> str:
     else:
         s.label(0, 332, "No language data available.", 17, theme["muted"])
     status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
-    s.label(0, s.height - 8, status, 15, theme["muted"])
+    s.label(0, content_height - 8, status, 15, theme["muted"])
     return s.finish()
 
 
@@ -416,27 +417,27 @@ def graph_card(theme, font, snap: Snapshot) -> str:
     anchor = start - timedelta(days=(start.weekday() + 1) % 7)
     last = snap.end + timedelta(days=(5 - snap.end.weekday()) % 7)
     weeks = ((last - anchor).days + 1) // 7
-    left, top = 46, 182
+    left, top = 46, 220
     width, height, gap_x, gap_y, radius = 18, 10, 5, 4, 2
     scale = min(1, (WIDTH - left) / (weeks * width + (weeks - 1) * gap_x))
     step_x, step_y = (width + gap_x) * scale, (height + gap_y) * scale
     cell_width, cell_height = width * scale, height * scale
-    footer_top = round(top + 6 * step_y + cell_height) + 18
+    footer_top = round(top + 6 * step_y + cell_height) + 24
     footer_baseline = footer_top + 12
-    s = SVG(footer_baseline + 19, theme, font, "Contribution activity", desc)
-    s.label(0, 18, "Rolling 365 days", 15, theme["muted"])
+    s = SVG(footer_baseline + 27, theme, font, "Contribution activity", desc)
+    s.label(0, 26, "Rolling 365 days", 15, theme["muted"])
     for i, (name, value) in enumerate(metrics):
         x = (0, 168, 326, 484)[i]
         size = 44 if i == 0 else 34
         number = display_number(value)
-        s.label(x, 63, number, size, theme["accent"], 600)
-        s.label(x, 86, name, 16, weight=600)
+        s.label(x, 77, number, size, theme["accent"], 600)
+        s.label(x, 104, name, 16, weight=600)
         if i and value is not None:
             advance = sum(font.glyph(char, 600)[2] for char in number)
-            s.label(x + advance * size / font.units + 5, 63, "d", 16, theme["muted"])
-    s.line(146, 31, 146, 88)
+            s.label(x + advance * size / font.units + 5, 77, "d", 16, theme["muted"])
+    s.line(146, 49, 146, 106)
 
-    s.label(0, 139, "Last six calendar months", 18, weight=600)
+    s.label(0, 169, "Last six calendar months", 18, weight=600)
     for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
         s.label(0, top + weekday * step_y + cell_height / 2 + 5, label, 15, theme["muted"])
     for day in date_range(anchor, last):

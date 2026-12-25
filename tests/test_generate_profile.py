@@ -201,7 +201,7 @@ class TestConsoleLayout(unittest.TestCase):
                 for left, right in zip(axis, axis[1:]):
                     self.assertAlmostEqual(right - left - size, gap * scale, delta=.002)
             self.assertAlmostEqual(xs[-1] + width, 600, delta=.002)
-            self.assertAlmostEqual(float(legend[0].get("y")) - ys[-1] - height, 18, delta=.5)
+            self.assertAlmostEqual(float(legend[0].get("y")) - ys[-1] - height, 24, delta=.5)
             for i, cell in enumerate(grid):
                 week, weekday = divmod(i, 7)
                 self.assertEqual((float(cell.get("x")), float(cell.get("y"))),
