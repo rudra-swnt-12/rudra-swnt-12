@@ -1,6 +1,11 @@
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/introduction-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/introduction-light.svg"><img alt="Introduction" src="./assets/headings/introduction-dark.svg" height="30"></picture>
+
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&pause=1000&color=F7931E&width=438&height=55&lines=%CA%9C%E1%B4%87%CA%9F%CA%9F%E1%B4%8F%2C+%C9%AA'%E1%B4%8D+%CA%80%E1%B4%9C%E1%B4%85%CA%80%E1%B4%80+s%E1%B4%80%E1%B4%A1%E1%B4%80%C9%B4%E1%B4%9B)](https://git.io/typing-svg)
 
-## About me
+<br>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/about-me-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/about-me-light.svg"><img alt="About Me" src="./assets/headings/about-me-dark.svg" height="30"></picture>
+
 🔭 ɪ’ᴍ ᴄᴜʀʀᴇɴᴛʟʏ ʙᴜɪʟᴅɪɴɢ ɪɴᴛᴇʟʟɪɢᴇɴᴛ sʏsᴛᴇᴍs ᴀɴᴅ ʀᴇsᴇᴀʀᴄʜ-ᴅʀɪᴠᴇɴ ᴀɪ sᴏʟᴜᴛɪᴏɴs. <br>
 👯 ɪ’ᴍ ʟᴏᴏᴋɪɴɢ ᴛᴏ ᴄᴏʟʟᴀʙᴏʀᴀᴛᴇ ᴏɴ ᴀɪ/ᴍʟ ʀᴇsᴇᴀʀᴄʜ, ᴀɢᴇɴᴛɪᴄ ᴀɪ, ᴀɴᴅ ᴏᴘᴇɴ-sᴏᴜʀᴄᴇ sʏsᴛᴇᴍs. <br>
 🤝 ɪ’ᴍ ʟᴏᴏᴋɪɴɢ ғᴏʀ ᴏᴘᴘᴏʀᴛᴜɴɪᴛɪᴇs ɪɴ ᴀɪ/ᴍʟ ᴇɴɢɪɴᴇᴇʀɪɴɢ ᴀɴᴅ ᴀᴘᴘʟɪᴇᴅ ʀᴇsᴇᴀʀᴄʜ. <br>
@@ -8,11 +13,17 @@
 💬 ᴀsᴋ ᴍᴇ ᴀʙᴏᴜᴛ ᴍᴀᴄʜɪɴᴇ ʟᴇᴀʀɴɪɴɢ, ᴅᴇᴇᴘ ʟᴇᴀʀɴɪɴɢ, ɢᴇɴᴇʀᴀᴛɪᴠᴇ ᴀɪ, ᴀɢᴇɴᴛɪᴄ ᴀɪ, ᴀɴᴅ sʏsᴛᴇᴍ ᴅᴇsɪɢɴ. <br>
 ⚡ ғᴜɴ ғᴀᴄᴛ: ɪ’ᴠᴇ ᴘʟᴀʏᴇᴅ ɢᴜɪᴛᴀʀ ᴀᴛ ᴇᴠᴇɴᴛs. <br>
 
+<br>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/socials-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/socials-light.svg"><img alt="Socials" src="./assets/headings/socials-dark.svg" height="30"></picture>
+
 <p>
-<a href="https://www.linkedin.com/in/rudra-sawant-ba4031325/"><img src="./assets/icons/linkedin-legacy.svg" width="24" height="24" alt="LinkedIn"></a> &nbsp; <a href="mailto:rudrasawnt12@gmail.com"><img src="./assets/icons/gmail.svg" width="24" height="24" alt="Email"></a> &nbsp; <a href="https://www.instagram.com/rudra.swnt28/"><img src="./assets/icons/instagram.svg" width="24" height="24" alt="Instagram"></a> &nbsp; <a href="https://x.com/rudra_vs28"><img src="./assets/icons/x.svg" width="24" height="24" alt="X"></a> &nbsp; <a href="https://pin.it/76VR9QjM3"><img src="./assets/icons/pinterest.svg" width="24" height="24" alt="Pinterest"></a> &nbsp; <a href="https://www.reddit.com/u/RandomNo_Buddy_8041/"><img src="./assets/icons/reddit.svg" width="24" height="24" alt="Reddit"></a>
+<a href="https://www.linkedin.com/in/rudra-sawant-ba4031325/"><img src="./assets/icons/linkedin-legacy.svg" width="28" height="28" alt="LinkedIn"></a> &nbsp;&nbsp; <a href="mailto:rudrasawnt12@gmail.com"><img src="./assets/icons/gmail.svg" width="28" height="28" alt="Email"></a> &nbsp;&nbsp; <a href="https://www.instagram.com/rudra.swnt28/"><img src="./assets/icons/instagram.svg" width="28" height="28" alt="Instagram"></a> &nbsp;&nbsp; <a href="https://x.com/rudra_vs28"><img src="./assets/icons/x.svg" width="28" height="28" alt="X"></a> &nbsp;&nbsp; <a href="https://pin.it/76VR9QjM3"><img src="./assets/icons/pinterest.svg" width="28" height="28" alt="Pinterest"></a> &nbsp;&nbsp; <a href="https://www.reddit.com/u/RandomNo_Buddy_8041/"><img src="./assets/icons/reddit.svg" width="28" height="28" alt="Reddit"></a>
 </p>
 
-## Technical stack
+<br>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/technical-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/technical-stack-light.svg"><img alt="Technical Stack" src="./assets/headings/technical-stack-dark.svg" height="30"></picture>
 
 **Languages & scripting**<br>
 <img src="./assets/icons/python.svg" width="16" height="16" alt="">&#8288;&nbsp;Python &nbsp;·&nbsp; <img src="./assets/icons/cplusplus.svg" width="16" height="16" alt="">&#8288;&nbsp;C++ &nbsp;·&nbsp; <img src="./assets/icons/gnubash.svg" width="16" height="16" alt="">&#8288;&nbsp;Bash &nbsp;·&nbsp; <img src="./assets/icons/markdown.svg" width="16" height="16" alt="">&#8288;&nbsp;Markdown
@@ -32,7 +43,9 @@
 **Web & tooling**<br>
 <img src="./assets/icons/nextdotjs.svg" width="16" height="16" alt="">&#8288;&nbsp;Next.js &nbsp;·&nbsp; <img src="./assets/icons/react.svg" width="16" height="16" alt="">&#8288;&nbsp;React &nbsp;·&nbsp; <img src="./assets/icons/tailwindcss.svg" width="16" height="16" alt="">&#8288;&nbsp;Tailwind&nbsp;CSS &nbsp;·&nbsp; <img src="./assets/icons/git.svg" width="16" height="16" alt="">&#8288;&nbsp;Git &nbsp;·&nbsp; <img src="./assets/icons/github.svg" width="16" height="16" alt="">&#8288;&nbsp;GitHub
 
-## GitHub statistics
+<br>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/github-statistics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/github-statistics-light.svg"><img alt="GitHub Statistics" src="./assets/headings/github-statistics-dark.svg" height="30"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
@@ -40,7 +53,9 @@
   <img src="./assets/stats-dark.svg" alt="GitHub activity totals and language distribution for owned public non-fork repositories" width="600">
 </picture>
 
-## Contribution activity
+<br>
+
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/contribution-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/contribution-activity-light.svg"><img alt="Contribution Activity" src="./assets/headings/contribution-activity-dark.svg" height="30"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">

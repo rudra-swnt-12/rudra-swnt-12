@@ -281,8 +281,9 @@ class Typeface:
 
 
 class SVG:
-    def __init__(self, height: int, theme: dict, font: Typeface, title: str, desc: str):
+    def __init__(self, height: int, theme: dict, font: Typeface, title: str, desc: str, width: int = WIDTH):
         self.height, self.theme, self.font = height, theme, font
+        self.width = width
         self.title, self.desc = title, desc
         self.elements: list[str] = []
         self.defs: dict[str, str] = {}
@@ -319,7 +320,7 @@ class SVG:
     def finish(self) -> str:
         defs = "".join(f'<path id="{key}" d="{val}"/>' for key, val in sorted(self.defs.items()))
         return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-                f'width="{WIDTH}" height="{self.height}" viewBox="0 0 {WIDTH} {self.height}" '
+                f'width="{self.width}" height="{self.height}" viewBox="0 0 {self.width} {self.height}" '
                 f'role="img" aria-labelledby="title desc"><title id="title">{escape(self.title)}</title>'
                 f'<desc id="desc">{escape(self.desc)}</desc><defs>{defs}</defs>'
                 + "".join(self.elements) + "</svg>\n")
@@ -361,30 +362,30 @@ def stats_card(theme, font, snap: Snapshot) -> str:
     if rows:
         desc += "; Languages: " + ", ".join(f"{name} {pct:.1f}%" for name, pct in rows)
     legend_height = 28 * ((len(rows) + 1) // 2) if rows else 28
-    s = SVG(304 + legend_height, theme, font, "GitHub statistics and language usage", desc)
+    s = SVG(326 + legend_height, theme, font, "GitHub statistics and language usage", desc)
     for i, (name, value, context) in enumerate(metrics):
         x, y = (i % 3) * 201, (i // 3) * 98
         s.label(x, y + 36, display_number(value), 35, theme["accent"], 600)
         s.label(x, y + 62, name, 18, weight=600)
         s.label(x, y + 83, context, 15, theme["muted"])
 
-    s.line(0, 199, WIDTH, 199)
-    s.label(0, 230, "Languages", 20, weight=600)
-    s.label(0, 252, "Bytes in public, owned non-forks (excluding this profile)", 16, theme["muted"])
+    s.line(0, 211, WIDTH, 211)
+    s.label(0, 247, "Languages", 20, weight=600)
+    s.label(0, 269, "Bytes in public, owned non-forks (excluding this profile)", 16, theme["muted"])
     palette = [theme["accent"], "#C36A1B", "#F0BC71", "#7D8DA8", "#A1AEC1", "#6C7786"]
     if rows:
         x = 0
         for i, (name, pct) in enumerate(rows):
             right = WIDTH if i == len(rows) - 1 else x + WIDTH * pct / 100
-            s.rect(round(x, 3), 268, round(right - x, 3), 9, palette[i])
+            s.rect(round(x, 3), 287, round(right - x, 3), 9, palette[i])
             x = right
-            lx, ly = (i % 2) * 304, 300 + (i // 2) * 28
+            lx, ly = (i % 2) * 304, 321 + (i // 2) * 28
             s.rect(lx, ly - 11, 11, 11, palette[i], 2)
             shortened = name if len(name) <= 21 else name[:18] + "..."
             s.label(lx + 20, ly, shortened, 17)
             s.label(lx + 292, ly, f"{pct:.1f}%", 17, theme["muted"], 400, "right")
     else:
-        s.label(0, 296, "No language data available.", 17, theme["muted"])
+        s.label(0, 317, "No language data available.", 17, theme["muted"])
     status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
     s.label(0, s.height - 8, status, 15, theme["muted"])
     return s.finish()
@@ -402,7 +403,7 @@ def graph_card(theme, font, snap: Snapshot) -> str:
         f"{name}: {display_number(value)}" for name, value in metrics
     )
     desc += f"; Calendar: {snap.start.isoformat()} to {snap.end.isoformat()} UTC"
-    s = SVG(425, theme, font, "Contribution activity, rolling 365 days", desc)
+    s = SVG(439, theme, font, "Contribution activity, rolling 365 days", desc)
     for i, (name, value) in enumerate(metrics):
         x = i * 151
         s.label(x, 34, display_number(value), 35, theme["accent"], 600)
@@ -411,7 +412,7 @@ def graph_card(theme, font, snap: Snapshot) -> str:
     anchor = snap.start - timedelta(days=(snap.start.weekday() + 1) % 7)
     # Two consecutive bands of weeks preserve Sunday alignment on narrow screens.
     weeks_per_band, step, cell, left = 27, 20.4, 15, 47
-    band_tops = (114, 260)
+    band_tops = (126, 274)
     for top in band_tops:
         for weekday, label in ((1, "Mon"), (3, "Wed"), (5, "Fri")):
             s.label(0, top + weekday * 16 + 12, label, 15, theme["muted"])
@@ -432,11 +433,11 @@ def graph_card(theme, font, snap: Snapshot) -> str:
 
     status = (f"{snap.start:%d %b %Y} - {snap.end:%d %b %Y} UTC"
               if snap.mode == "live" else mode_tag(snap))
-    s.label(0, 404, status, 15, theme["muted"])
-    s.label(425, 404, "Less", 15, theme["muted"])
+    s.label(0, 418, status, 15, theme["muted"])
+    s.label(425, 418, "Less", 15, theme["muted"])
     for i, color in enumerate(theme["levels"]):
-        s.rect(471 + i * 17, 392, 13, 13, color, 2)
-    s.label(599, 404, "More", 15, theme["muted"], 400, "right")
+        s.rect(471 + i * 17, 406, 13, 13, color, 2)
+    s.label(599, 418, "More", 15, theme["muted"], 400, "right")
     return s.finish()
 
 

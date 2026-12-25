@@ -40,6 +40,11 @@ cards are the authoritative values.
 
 ## Customize
 
+The six section headings use 22 px Fira Code at weight 600, with bold native
+category labels and regular supporting text. Native heading rules and a single
+line break separate the sections. Run `python scripts/generate_headings.py`
+after changing a heading or its theme.
+
 Edit the technology rows and social links in `README.md`. Static icons are in
 `assets/icons/`. The renderer updates only the four themed metric SVGs. The
 original typing greeting uses its existing image URL.
