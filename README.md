@@ -101,9 +101,11 @@
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/contribution-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/contribution-activity-light.svg"><img alt="Contribution Activity" src="./assets/headings/contribution-activity-dark.svg" height="32"></picture>
 
 <picture>
+  <source media="(min-width: 1120px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-wide-dark.svg">
+  <source media="(min-width: 1120px)" srcset="./assets/contributions-wide-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="./assets/contributions-light.svg">
-  <img src="./assets/contributions-dark.svg" alt="Six-month GitHub contribution heatmap with rolling 365-day totals, current and longest streaks, and active days" width="600">
+  <img src="./assets/contributions-dark.svg" alt="Six-month GitHub contribution heatmap with rolling 365-day totals, current and longest streaks, and active days">
 </picture>
 
 [View contribution activity on GitHub](https://github.com/rudra-swnt-12?tab=overview)

@@ -100,10 +100,11 @@ class TestRendering(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 output=Path(tmp)
                 files=gp.render_assets(snap,output,font)
-                self.assertEqual(len(files),4)
+                self.assertEqual(len(files),6)
                 for path in files:
                     svg=ElementTree.parse(path).getroot()
-                    self.assertEqual(svg.attrib["width"], "600")
+                    expected_width = gp.WIDE_CONTRIBUTION_WIDTH if path.name.startswith("contributions-wide") else gp.WIDTH
+                    self.assertEqual(int(svg.attrib["width"]), expected_width)
                     ids={n.get("id") for n in svg.iter() if n.get("id")}
                     for node in svg.iter():
                         link=node.get("{http://www.w3.org/1999/xlink}href")
@@ -233,3 +234,27 @@ class TestConsoleLayout(unittest.TestCase):
         self.assertIn("Rolling 365-day metrics", desc)
         self.assertIn("Contributions: 6; Current streak: 1; Longest streak: 2; Active days: 3", desc)
         self.assertIn("Six-month calendar: 2026-07-01 to 2026-12-25 UTC", desc)
+
+    def test_enlarged_heatmap_preserves_metrics_and_fits_both_canvases(self):
+        snapshot = gp.demo_snapshot(date(2026, 12, 25))
+        theme = gp.THEMES["dark"]
+        font = gp.Typeface(ROOT / 'assets/fonts/FiraCode.ttf')
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+        narrow = ElementTree.fromstring(gp.graph_card(theme, font, snapshot))
+        wide = ElementTree.fromstring(gp.graph_card(theme, font, snapshot, wide=True))
+        self.assertEqual(narrow.find("svg:desc", namespace).text,
+                         wide.find("svg:desc", namespace).text)
+        for old, new in zip(narrow.findall("svg:g", namespace)[:13],
+                            wide.findall("svg:g", namespace)[:13], strict=True):
+            self.assertEqual(ElementTree.tostring(old), ElementTree.tostring(new))
+        narrow_grid = narrow.findall("svg:rect", namespace)[:-5]
+        wide_grid = wide.findall("svg:rect", namespace)[:-5]
+        self.assertAlmostEqual(float(wide_grid[0].get("width")) /
+                               float(narrow_grid[0].get("width")),
+                               615 / 568, places=3)
+        for image, grid in ((narrow, narrow_grid), (wide, wide_grid)):
+            self.assertEqual(len(grid), 26 * 7)
+            self.assertAlmostEqual(max(float(cell.get("x")) + float(cell.get("width"))
+                                       for cell in grid), int(image.get("width")), delta=.1)
+        self.assertEqual([cell.get("fill") for cell in narrow_grid],
+                         [cell.get("fill") for cell in wide_grid])

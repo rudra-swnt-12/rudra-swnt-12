@@ -27,6 +27,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH = 600
+WIDE_CONTRIBUTION_WIDTH = 661
 ONE_DAY = timedelta(days=1)
 THEMES = {
     "dark": {
@@ -401,7 +402,7 @@ def heatmap_start(end: date) -> date:
     return date(year, month + 1, 1)
 
 
-def graph_card(theme, font, snap: Snapshot) -> str:
+def graph_card(theme, font, snap: Snapshot, *, wide=False) -> str:
     current, longest = streaks(snap.days, snap.start, snap.end)
     metrics = [
         ("Contributions", snap.total), ("Current streak", current),
@@ -417,14 +418,18 @@ def graph_card(theme, font, snap: Snapshot) -> str:
     anchor = start - timedelta(days=(start.weekday() + 1) % 7)
     last = snap.end + timedelta(days=(5 - snap.end.weekday()) % 7)
     weeks = ((last - anchor).days + 1) // 7
-    left, top = 46, 220
+    canvas_width = WIDE_CONTRIBUTION_WIDTH if wide else WIDTH
+    # Keep the weekday labels at their existing size, with a 5 px minimum gutter.
+    left, top = (46 if wide else 32), 220
     width, height, gap_x, gap_y, radius = 18, 10, 5, 4, 2
-    scale = min(1, (WIDTH - left) / (weeks * width + (weeks - 1) * gap_x))
+    nominal_width = weeks * width + (weeks - 1) * gap_x
+    original_scale = min(1, (WIDTH - 46) / nominal_width)
+    scale = min(original_scale * 1.11, (canvas_width - left) / nominal_width)
     step_x, step_y = (width + gap_x) * scale, (height + gap_y) * scale
     cell_width, cell_height = width * scale, height * scale
     footer_top = round(top + 6 * step_y + cell_height) + 24
     footer_baseline = footer_top + 12
-    s = SVG(footer_baseline + 27, theme, font, "Contribution activity", desc)
+    s = SVG(footer_baseline + 27, theme, font, "Contribution activity", desc, width=canvas_width)
     s.label(0, 26, "Rolling 365 days", 15, theme["muted"])
     for i, (name, value) in enumerate(metrics):
         x = (0, 168, 326, 484)[i]
@@ -446,7 +451,7 @@ def graph_card(theme, font, snap: Snapshot) -> str:
         in_range = start <= day <= snap.end
         if in_range and day.day == 1:
             # Center each month over its first week, keeping the last label in bounds.
-            label_x = min(x + cell_width / 2, WIDTH - 16)
+            label_x = min(x + cell_width / 2, canvas_width - 16)
             s.label(label_x, top - 12, day.strftime("%b"), 16,
                     theme["muted"], align="center")
         if in_range:
@@ -473,6 +478,7 @@ def render_assets(snapshot: Snapshot, out: Path, font_file: Path) -> list[Path]:
     for name, theme in THEMES.items():
         assets[f"stats-{name}.svg"] = stats_card(theme, font, snapshot)
         assets[f"contributions-{name}.svg"] = graph_card(theme, font, snapshot)
+        assets[f"contributions-wide-{name}.svg"] = graph_card(theme, font, snapshot, wide=True)
     # Validate all files before touching any existing output.
     for svg in assets.values():
         ElementTree.fromstring(svg)
