@@ -100,10 +100,13 @@ class TestRendering(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 output=Path(tmp)
                 files=gp.render_assets(snap,output,font)
-                self.assertEqual(len(files),6)
+                self.assertEqual(len(files),8)
                 for path in files:
                     svg=ElementTree.parse(path).getroot()
-                    expected_width = gp.WIDE_CONTRIBUTION_WIDTH if path.name.startswith("contributions-wide") else gp.WIDTH
+                    expected_width = {
+                        "extended": gp.EXTENDED_CONTRIBUTION_WIDTH,
+                        "wide": gp.WIDE_CONTRIBUTION_WIDTH,
+                    }.get(path.stem.split("-")[1], gp.WIDTH)
                     self.assertEqual(int(svg.attrib["width"]), expected_width)
                     ids={n.get("id") for n in svg.iter() if n.get("id")}
                     for node in svg.iter():
@@ -258,3 +261,27 @@ class TestConsoleLayout(unittest.TestCase):
                                        for cell in grid), int(image.get("width")), delta=.1)
         self.assertEqual([cell.get("fill") for cell in narrow_grid],
                          [cell.get("fill") for cell in wide_grid])
+
+    def test_extended_heatmap_changes_only_horizontal_geometry(self):
+        snapshot = gp.demo_snapshot(date(2026, 12, 25))
+        font = gp.Typeface(ROOT / 'assets/fonts/FiraCode.ttf')
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+        theme = gp.THEMES["dark"]
+        wide, extended = (ElementTree.fromstring(gp.graph_card(theme, font, snapshot, **opts))
+                          for opts in ({"wide": True}, {"extended": True}))
+        self.assertEqual(extended.get("height"), wide.get("height"))
+        self.assertEqual(extended.find("svg:desc", namespace).text,
+                         wide.find("svg:desc", namespace).text)
+        previous = wide.findall("svg:rect", namespace)[:-5]
+        expanded = extended.findall("svg:rect", namespace)[:-5]
+        self.assertEqual(len(previous), len(expanded))
+        self.assertEqual(previous[0].get("x"), expanded[0].get("x"))
+        for old, new in zip(previous, expanded, strict=True):
+            self.assertEqual({k: v for k, v in old.attrib.items() if k not in ("x", "width")},
+                             {k: v for k, v in new.attrib.items() if k not in ("x", "width")})
+        def right_edge(grid):
+            return float(grid[-1].get("x")) + float(grid[-1].get("width"))
+        left = float(previous[0].get("x"))
+        self.assertAlmostEqual((right_edge(expanded) - left) / (right_edge(previous) - left),
+                               gp.EXTENDED_GRID_RATIO, places=4)
+        self.assertLessEqual(right_edge(expanded), int(extended.get("width")))

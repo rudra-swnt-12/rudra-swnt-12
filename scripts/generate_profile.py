@@ -28,6 +28,9 @@ from fontTools.ttLib import TTFont
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH = 600
 WIDE_CONTRIBUTION_WIDTH = 661
+EXTENDED_CONTRIBUTION_WIDTH = 782
+# The annotated target spans 1.196 times the previous grid, measured from its left edge.
+EXTENDED_GRID_RATIO = 1.196
 ONE_DAY = timedelta(days=1)
 THEMES = {
     "dark": {
@@ -402,7 +405,7 @@ def heatmap_start(end: date) -> date:
     return date(year, month + 1, 1)
 
 
-def graph_card(theme, font, snap: Snapshot, *, wide=False) -> str:
+def graph_card(theme, font, snap: Snapshot, *, wide=False, extended=False) -> str:
     current, longest = streaks(snap.days, snap.start, snap.end)
     metrics = [
         ("Contributions", snap.total), ("Current streak", current),
@@ -418,18 +421,26 @@ def graph_card(theme, font, snap: Snapshot, *, wide=False) -> str:
     anchor = start - timedelta(days=(start.weekday() + 1) % 7)
     last = snap.end + timedelta(days=(5 - snap.end.weekday()) % 7)
     weeks = ((last - anchor).days + 1) // 7
+    wide = wide or extended
     canvas_width = WIDE_CONTRIBUTION_WIDTH if wide else WIDTH
+    svg_width = EXTENDED_CONTRIBUTION_WIDTH if extended else canvas_width
     # Keep the weekday labels at their existing size, with a 5 px minimum gutter.
     left, top = (46 if wide else 32), 220
     width, height, gap_x, gap_y, radius = 18, 10, 5, 4, 2
     nominal_width = weeks * width + (weeks - 1) * gap_x
     original_scale = min(1, (WIDTH - 46) / nominal_width)
     scale = min(original_scale * 1.11, (canvas_width - left) / nominal_width)
-    step_x, step_y = (width + gap_x) * scale, (height + gap_y) * scale
-    cell_width, cell_height = width * scale, height * scale
+    horizontal_gap = gap_x * scale
+    grid_width = nominal_width * scale
+    if extended:
+        grid_width *= EXTENDED_GRID_RATIO
+    cell_width = (grid_width - (weeks - 1) * horizontal_gap) / weeks
+    cell_height = height * scale
+    step_x, step_y = cell_width + horizontal_gap, (height + gap_y) * scale
+    legend_offset = left + grid_width - 599 if extended else 0
     footer_top = round(top + 6 * step_y + cell_height) + 24
     footer_baseline = footer_top + 12
-    s = SVG(footer_baseline + 27, theme, font, "Contribution activity", desc, width=canvas_width)
+    s = SVG(footer_baseline + 27, theme, font, "Contribution activity", desc, width=svg_width)
     s.label(0, 26, "Rolling 365 days", 15, theme["muted"])
     for i, (name, value) in enumerate(metrics):
         x = (0, 168, 326, 484)[i]
@@ -451,7 +462,7 @@ def graph_card(theme, font, snap: Snapshot, *, wide=False) -> str:
         in_range = start <= day <= snap.end
         if in_range and day.day == 1:
             # Center each month over its first week, keeping the last label in bounds.
-            label_x = min(x + cell_width / 2, canvas_width - 16)
+            label_x = min(x + cell_width / 2, svg_width - 16)
             s.label(label_x, top - 12, day.strftime("%b"), 16,
                     theme["muted"], align="center")
         if in_range:
@@ -465,10 +476,10 @@ def graph_card(theme, font, snap: Snapshot, *, wide=False) -> str:
     status = (f"{start:%d %b %Y} - {snap.end:%d %b %Y} UTC"
               if snap.mode == "live" else mode_tag(snap))
     s.label(0, footer_baseline, status, 15, theme["muted"])
-    s.label(425, footer_baseline, "Less", 15, theme["muted"])
+    s.label(425 + legend_offset, footer_baseline, "Less", 15, theme["muted"])
     for i, color in enumerate(theme["levels"]):
-        s.rect(471 + i * 17, footer_top, 13, 13, color, 2)
-    s.label(599, footer_baseline, "More", 15, theme["muted"], 400, "right")
+        s.rect(round(471 + i * 17 + legend_offset, 3), footer_top, 13, 13, color, 2)
+    s.label(599 + legend_offset, footer_baseline, "More", 15, theme["muted"], 400, "right")
     return s.finish()
 
 
@@ -479,6 +490,7 @@ def render_assets(snapshot: Snapshot, out: Path, font_file: Path) -> list[Path]:
         assets[f"stats-{name}.svg"] = stats_card(theme, font, snapshot)
         assets[f"contributions-{name}.svg"] = graph_card(theme, font, snapshot)
         assets[f"contributions-wide-{name}.svg"] = graph_card(theme, font, snapshot, wide=True)
+        assets[f"contributions-extended-{name}.svg"] = graph_card(theme, font, snapshot, extended=True)
     # Validate all files before touching any existing output.
     for svg in assets.values():
         ElementTree.fromstring(svg)

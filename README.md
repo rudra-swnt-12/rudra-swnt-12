@@ -101,6 +101,8 @@
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/contribution-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/contribution-activity-light.svg"><img alt="Contribution Activity" src="./assets/headings/contribution-activity-dark.svg" height="32"></picture>
 
 <picture>
+  <source media="(min-width: 1260px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-extended-dark.svg">
+  <source media="(min-width: 1260px)" srcset="./assets/contributions-extended-light.svg">
   <source media="(min-width: 1120px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-wide-dark.svg">
   <source media="(min-width: 1120px)" srcset="./assets/contributions-wide-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
