@@ -50,7 +50,7 @@ LABEL_SIZE = 13
 LABEL_X = 28
 
 
-def draw_icon(svg, icon_source, palette):
+def draw_icon(svg, icon_source, palette, *, x=8, y=7):
     # Matplotlib has layered geometry. Preserve contrast while toning it orange.
     ink = palette["ink"]
     for element in icon_source.iter():
@@ -60,7 +60,7 @@ def draw_icon(svg, icon_source, palette):
             element.set("fill", palette["fill"] if fill == "#fff" else ink)
         if "stroke" in element.attrib:
             element.set("stroke", ink)
-    icon_source.attrib.update(x="8", y="7", width=str(ICON_SIZE), height=str(ICON_SIZE))
+    icon_source.attrib.update(x=str(x), y=str(y), width=str(ICON_SIZE), height=str(ICON_SIZE))
     svg.add(ElementTree.tostring(icon_source, encoding="unicode"))
 
 

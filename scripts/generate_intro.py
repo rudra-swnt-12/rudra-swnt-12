@@ -1,6 +1,4 @@
 """Render the local greeting and accessible Fira Code About Me images."""
-from html import unescape
-import re
 from textwrap import wrap
 
 from generate_profile import (
@@ -10,13 +8,13 @@ from generate_profile import (
 GREETING = "Hello, I'm Rudra Sawant"
 SUBHEADING = "Never quite done."
 ORANGE = "#F7931E"
-# Native GitHub Markdown indents list content by 2em (32 px).
-ABOUT_LIST_INDENT = 32
+ABOUT = ("Somewhere between side projects and rabbit holes. Currently spending most of my "
+         "time building things and contributing to open source.")
 ABOUT_LAYOUTS = {
-    "wide": (590, 15.5),
-    "narrow": (320, 15),
-    "aligned": (WIDE_CONTRIBUTION_WIDTH - ABOUT_LIST_INDENT, 15.5),
-    "extended": (EXTENDED_CONTRIBUTION_WIDTH - ABOUT_LIST_INDENT, 15.5),
+    "wide": (600, 15.5),
+    "narrow": (308, 15),
+    "aligned": (WIDE_CONTRIBUTION_WIDTH, 15.5),
+    "extended": (EXTENDED_CONTRIBUTION_WIDTH, 15.5),
 }
 LOOP_SECONDS = 7.2
 
@@ -73,10 +71,10 @@ def greeting_svg(font, theme, animated=True):
     return svg.finish()
 
 
-def bullet_svg(font, theme, text, width, size):
+def about_svg(font, theme, width, size):
     advance = font.glyph("M", 400)[2] * size / font.units
-    lines = wrap(text, width=int((width - 3) / advance), break_long_words=False, break_on_hyphens=False)
-    svg = SVG(23 * len(lines), theme, font, text, "", width=width)
+    lines = wrap(ABOUT, width=int((width - 3) / advance), break_long_words=False, break_on_hyphens=False)
+    svg = SVG(23 * len(lines), theme, font, ABOUT, "", width=width)
     for i, line in enumerate(lines):
         svg.label(0, 16 + 23 * i, line, size)
     return svg.finish()
@@ -85,21 +83,16 @@ def bullet_svg(font, theme, text, width, size):
 def main():
     out = ROOT / "assets/intro"
     out.mkdir(exist_ok=True)
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    about = readme.split('alt="About Me"', 1)[1].split("<br>", 1)[0]
-    bullets = re.findall(r'<img src="\./assets/intro/about-\d+-dark-wide\.svg" alt="([^"]+)"', about)
-    if not bullets:
-        raise ValueError("No About Me image alternatives found in README")
     font = Typeface(ROOT / "assets/fonts/FiraCode.ttf")
     for name, theme in THEMES.items():
         (out / f"greeting-{name}.svg").write_text(greeting_svg(font, theme), encoding="utf-8")
         (out / f"greeting-{name}-static.svg").write_text(
             greeting_svg(font, theme, animated=False), encoding="utf-8"
         )
-        for i, bullet in enumerate(bullets, 1):
-            for layout, (width, size) in ABOUT_LAYOUTS.items():
-                path = out / f"about-{i}-{name}-{layout}.svg"
-                path.write_text(bullet_svg(font, theme, unescape(bullet), width, size), encoding="utf-8")
+        for layout, (width, size) in ABOUT_LAYOUTS.items():
+            path = out / f"about-paragraph-{name}-{layout}.svg"
+            path.write_text(about_svg(font, theme, width, size), encoding="utf-8")
+
 
 
 if __name__ == "__main__":
