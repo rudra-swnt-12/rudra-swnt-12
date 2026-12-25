@@ -40,13 +40,14 @@ cards are the authoritative values.
 
 ## Customize
 
-The six section headings use 22 px Fira Code at weight 600, with bold native
+The five section headings use 24 px Fira Code at weight 600, with bold native
 category labels and regular supporting text. Native heading rules and a single
 line break separate the sections. Run `python scripts/generate_headings.py`
 after changing a heading or its theme.
 
 Edit the technology rows and social links in `README.md`. Static icons are in
-`assets/icons/`. The renderer updates only the four themed metric SVGs. The
+`assets/icons/`. Update the badge list in `scripts/generate_badges.py` and run
+that script to regenerate the themed SVG badges. The renderer updates only the four themed metric SVGs. The
 original typing greeting uses its existing image URL.
 
 ## Attributions
@@ -55,7 +56,7 @@ Fira Code is licensed under the SIL Open Font License (see `assets/fonts/OFL.txt
 Most brand paths are from [Simple Icons](https://simpleicons.org/) (see
 `config/simple-icons-license.txt`). The Matplotlib icon is from
 [Devicon](https://devicon.dev/) under the MIT license (see `config/devicon-license.txt`).
-PostgreSQL's icon labels the PostgreSQL and pgvector group. NVIDIA's icon
+The pgvector badge uses the PostgreSQL mark. NVIDIA's icon
 identifies Triton Inference Server. Brand marks remain subject to their respective
 trademark terms.
 

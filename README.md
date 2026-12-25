@@ -1,21 +1,19 @@
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/introduction-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/introduction-light.svg"><img alt="Introduction" src="./assets/headings/introduction-dark.svg" height="30"></picture>
-
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=30&pause=1000&color=F7931E&width=438&height=55&lines=%CA%9C%E1%B4%87%CA%9F%CA%9F%E1%B4%8F%2C+%C9%AA'%E1%B4%8D+%CA%80%E1%B4%9C%E1%B4%85%CA%80%E1%B4%80+s%E1%B4%80%E1%B4%A1%E1%B4%80%C9%B4%E1%B4%9B)](https://git.io/typing-svg)
 
 <br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/about-me-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/about-me-light.svg"><img alt="About Me" src="./assets/headings/about-me-dark.svg" height="30"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/about-me-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/about-me-light.svg"><img alt="About Me" src="./assets/headings/about-me-dark.svg" height="32"></picture>
 
-🔭 ɪ’ᴍ ᴄᴜʀʀᴇɴᴛʟʏ ʙᴜɪʟᴅɪɴɢ ɪɴᴛᴇʟʟɪɢᴇɴᴛ sʏsᴛᴇᴍs ᴀɴᴅ ʀᴇsᴇᴀʀᴄʜ-ᴅʀɪᴠᴇɴ ᴀɪ sᴏʟᴜᴛɪᴏɴs. <br>
-👯 ɪ’ᴍ ʟᴏᴏᴋɪɴɢ ᴛᴏ ᴄᴏʟʟᴀʙᴏʀᴀᴛᴇ ᴏɴ ᴀɪ/ᴍʟ ʀᴇsᴇᴀʀᴄʜ, ᴀɢᴇɴᴛɪᴄ ᴀɪ, ᴀɴᴅ ᴏᴘᴇɴ-sᴏᴜʀᴄᴇ sʏsᴛᴇᴍs. <br>
-🤝 ɪ’ᴍ ʟᴏᴏᴋɪɴɢ ғᴏʀ ᴏᴘᴘᴏʀᴛᴜɴɪᴛɪᴇs ɪɴ ᴀɪ/ᴍʟ ᴇɴɢɪɴᴇᴇʀɪɴɢ ᴀɴᴅ ᴀᴘᴘʟɪᴇᴅ ʀᴇsᴇᴀʀᴄʜ. <br>
-🌱 ɪ’ᴍ ᴄᴜʀʀᴇɴᴛʟʏ ᴇxᴘʟᴏʀɪɴɢ ᴀᴅᴠᴀɴᴄᴇᴅ ᴀɪ ᴀʀᴄʜɪᴛᴇᴄᴛᴜʀᴇs, ᴍʟᴏᴘs, ᴇᴅɢᴇ ᴀɪ, ᴀɴᴅ ᴅsᴀ ɪɴ ᴄ++. <br>
-💬 ᴀsᴋ ᴍᴇ ᴀʙᴏᴜᴛ ᴍᴀᴄʜɪɴᴇ ʟᴇᴀʀɴɪɴɢ, ᴅᴇᴇᴘ ʟᴇᴀʀɴɪɴɢ, ɢᴇɴᴇʀᴀᴛɪᴠᴇ ᴀɪ, ᴀɢᴇɴᴛɪᴄ ᴀɪ, ᴀɴᴅ sʏsᴛᴇᴍ ᴅᴇsɪɢɴ. <br>
-⚡ ғᴜɴ ғᴀᴄᴛ: ɪ’ᴠᴇ ᴘʟᴀʏᴇᴅ ɢᴜɪᴛᴀʀ ᴀᴛ ᴇᴠᴇɴᴛs. <br>
+- I’m currently building intelligent systems and research-driven AI solutions.
+- I’m looking to collaborate on AI/ML research, agentic AI, and open-source systems.
+- I’m looking for opportunities in AI/ML engineering and applied research.
+- I’m currently exploring advanced AI architectures, MLOps, edge AI, and data structures and algorithms in C++.
+- Ask me about machine learning, deep learning, generative AI, agentic AI, and system design.
+- Fun fact: I’ve played guitar at events.
 
 <br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/socials-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/socials-light.svg"><img alt="Socials" src="./assets/headings/socials-dark.svg" height="30"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/socials-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/socials-light.svg"><img alt="Socials" src="./assets/headings/socials-dark.svg" height="32"></picture>
 
 <p>
 <a href="https://www.linkedin.com/in/rudra-sawant-ba4031325/"><img src="./assets/icons/linkedin-legacy.svg" width="28" height="28" alt="LinkedIn"></a> &nbsp;&nbsp; <a href="mailto:rudrasawnt12@gmail.com"><img src="./assets/icons/gmail.svg" width="28" height="28" alt="Email"></a> &nbsp;&nbsp; <a href="https://www.instagram.com/rudra.swnt28/"><img src="./assets/icons/instagram.svg" width="28" height="28" alt="Instagram"></a> &nbsp;&nbsp; <a href="https://x.com/rudra_vs28"><img src="./assets/icons/x.svg" width="28" height="28" alt="X"></a> &nbsp;&nbsp; <a href="https://pin.it/76VR9QjM3"><img src="./assets/icons/pinterest.svg" width="28" height="28" alt="Pinterest"></a> &nbsp;&nbsp; <a href="https://www.reddit.com/u/RandomNo_Buddy_8041/"><img src="./assets/icons/reddit.svg" width="28" height="28" alt="Reddit"></a>
@@ -23,29 +21,69 @@
 
 <br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/technical-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/technical-stack-light.svg"><img alt="Technical Stack" src="./assets/headings/technical-stack-dark.svg" height="30"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/technical-stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/technical-stack-light.svg"><img alt="Technical Stack" src="./assets/headings/technical-stack-dark.svg" height="32"></picture>
 
-**Languages & scripting**<br>
-<img src="./assets/icons/python.svg" width="16" height="16" alt="">&#8288;&nbsp;Python &nbsp;·&nbsp; <img src="./assets/icons/cplusplus.svg" width="16" height="16" alt="">&#8288;&nbsp;C++ &nbsp;·&nbsp; <img src="./assets/icons/gnubash.svg" width="16" height="16" alt="">&#8288;&nbsp;Bash &nbsp;·&nbsp; <img src="./assets/icons/markdown.svg" width="16" height="16" alt="">&#8288;&nbsp;Markdown
+<p>
+<strong>Languages & scripting</strong><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/python-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/python-light.svg"><img src="./assets/badges/python-dark.svg" height="32" alt="Python"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/cplusplus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/cplusplus-light.svg"><img src="./assets/badges/cplusplus-dark.svg" height="32" alt="C++"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/gnubash-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/gnubash-light.svg"><img src="./assets/badges/gnubash-dark.svg" height="32" alt="Bash"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/markdown-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/markdown-light.svg"><img src="./assets/badges/markdown-dark.svg" height="32" alt="Markdown"></picture>
+</p>
 
-**Machine learning**<br>
-<img src="./assets/icons/pytorch.svg" width="16" height="16" alt="">&#8288;&nbsp;PyTorch &nbsp;·&nbsp; <img src="./assets/icons/tensorflow.svg" width="16" height="16" alt="">&#8288;&nbsp;TensorFlow &nbsp;·&nbsp; <img src="./assets/icons/scikitlearn.svg" width="16" height="16" alt="">&#8288;&nbsp;scikit-learn &nbsp;·&nbsp; <img src="./assets/icons/opencv.svg" width="16" height="16" alt="">&#8288;&nbsp;OpenCV &nbsp;·&nbsp; <img src="./assets/icons/numpy.svg" width="16" height="16" alt="">&#8288;&nbsp;NumPy &nbsp;·&nbsp; <img src="./assets/icons/pandas.svg" width="16" height="16" alt="">&#8288;&nbsp;Pandas &nbsp;·&nbsp; <img src="./assets/icons/keras.svg" width="16" height="16" alt="">&#8288;&nbsp;Keras &nbsp;·&nbsp; <img src="./assets/icons/scipy.svg" width="16" height="16" alt="">&#8288;&nbsp;SciPy &nbsp;·&nbsp; <img src="./assets/icons/matplotlib.svg" width="16" height="16" alt="">&#8288;&nbsp;Matplotlib &nbsp;·&nbsp; <img src="./assets/icons/plotly.svg" width="16" height="16" alt="">&#8288;&nbsp;Plotly
+<p>
+<strong>Machine learning</strong><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/pytorch-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/pytorch-light.svg"><img src="./assets/badges/pytorch-dark.svg" height="32" alt="PyTorch"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/tensorflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/tensorflow-light.svg"><img src="./assets/badges/tensorflow-dark.svg" height="32" alt="TensorFlow"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/scikitlearn-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/scikitlearn-light.svg"><img src="./assets/badges/scikitlearn-dark.svg" height="32" alt="scikit-learn"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/opencv-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/opencv-light.svg"><img src="./assets/badges/opencv-dark.svg" height="32" alt="OpenCV"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/numpy-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/numpy-light.svg"><img src="./assets/badges/numpy-dark.svg" height="32" alt="NumPy"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/pandas-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/pandas-light.svg"><img src="./assets/badges/pandas-dark.svg" height="32" alt="Pandas"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/keras-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/keras-light.svg"><img src="./assets/badges/keras-dark.svg" height="32" alt="Keras"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/scipy-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/scipy-light.svg"><img src="./assets/badges/scipy-dark.svg" height="32" alt="SciPy"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/matplotlib-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/matplotlib-light.svg"><img src="./assets/badges/matplotlib-dark.svg" height="32" alt="Matplotlib"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/plotly-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/plotly-light.svg"><img src="./assets/badges/plotly-dark.svg" height="32" alt="Plotly"></picture>
+</p>
 
-**Agents**<br>
-<img src="./assets/icons/langgraph.svg" width="16" height="16" alt="">&#8288;&nbsp;LangGraph &nbsp;·&nbsp; <img src="./assets/icons/modelcontextprotocol.svg" width="16" height="16" alt="">&#8288;&nbsp;MCP
+<p>
+<strong>Agents</strong><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/langgraph-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/langgraph-light.svg"><img src="./assets/badges/langgraph-dark.svg" height="32" alt="LangGraph"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/modelcontextprotocol-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/modelcontextprotocol-light.svg"><img src="./assets/badges/modelcontextprotocol-dark.svg" height="32" alt="MCP"></picture>
+</p>
 
-**APIs & data**<br>
-<img src="./assets/icons/fastapi.svg" width="16" height="16" alt="">&#8288;&nbsp;FastAPI &nbsp;·&nbsp; <img src="./assets/icons/flask.svg" width="16" height="16" alt="">&#8288;&nbsp;Flask &nbsp;·&nbsp; <img src="./assets/icons/postgresql.svg" width="16" height="16" alt="">&#8288;&nbsp;PostgreSQL&nbsp;/&nbsp;pgvector &nbsp;·&nbsp; <img src="./assets/icons/milvus.svg" width="16" height="16" alt="">&#8288;&nbsp;Milvus &nbsp;·&nbsp; <img src="./assets/icons/sqlite.svg" width="16" height="16" alt="">&#8288;&nbsp;SQLite &nbsp;·&nbsp; <img src="./assets/icons/mongodb.svg" width="16" height="16" alt="">&#8288;&nbsp;MongoDB
+<p>
+<strong>APIs & data</strong><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/fastapi-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/fastapi-light.svg"><img src="./assets/badges/fastapi-dark.svg" height="32" alt="FastAPI"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/flask-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/flask-light.svg"><img src="./assets/badges/flask-dark.svg" height="32" alt="Flask"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/postgresql-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/postgresql-light.svg"><img src="./assets/badges/postgresql-dark.svg" height="32" alt="PostgreSQL"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/pgvector-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/pgvector-light.svg"><img src="./assets/badges/pgvector-dark.svg" height="32" alt="pgvector"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/milvus-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/milvus-light.svg"><img src="./assets/badges/milvus-dark.svg" height="32" alt="Milvus"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/sqlite-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/sqlite-light.svg"><img src="./assets/badges/sqlite-dark.svg" height="32" alt="SQLite"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/mongodb-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/mongodb-light.svg"><img src="./assets/badges/mongodb-dark.svg" height="32" alt="MongoDB"></picture>
+</p>
 
-**Infrastructure**<br>
-<img src="./assets/icons/docker.svg" width="16" height="16" alt="">&#8288;&nbsp;Docker &nbsp;·&nbsp; <img src="./assets/icons/kubernetes.svg" width="16" height="16" alt="">&#8288;&nbsp;Kubernetes &nbsp;·&nbsp; <img src="./assets/icons/apachekafka.svg" width="16" height="16" alt="">&#8288;&nbsp;Apache&nbsp;Kafka &nbsp;·&nbsp; <img src="./assets/icons/nvidia.svg" width="16" height="16" alt="">&#8288;&nbsp;NVIDIA&nbsp;Triton &nbsp;·&nbsp; <img src="./assets/icons/mlflow.svg" width="16" height="16" alt="">&#8288;&nbsp;MLflow &nbsp;·&nbsp; <img src="./assets/icons/githubactions.svg" width="16" height="16" alt="">&#8288;&nbsp;GitHub&nbsp;Actions
+<p>
+<strong>Infrastructure</strong><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/docker-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/docker-light.svg"><img src="./assets/badges/docker-dark.svg" height="32" alt="Docker"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/kubernetes-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/kubernetes-light.svg"><img src="./assets/badges/kubernetes-dark.svg" height="32" alt="Kubernetes"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/apachekafka-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/apachekafka-light.svg"><img src="./assets/badges/apachekafka-dark.svg" height="32" alt="Apache Kafka"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/nvidia-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/nvidia-light.svg"><img src="./assets/badges/nvidia-dark.svg" height="32" alt="NVIDIA Triton"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/mlflow-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/mlflow-light.svg"><img src="./assets/badges/mlflow-dark.svg" height="32" alt="MLflow"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/githubactions-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/githubactions-light.svg"><img src="./assets/badges/githubactions-dark.svg" height="32" alt="GitHub Actions"></picture>
+</p>
 
-**Web & tooling**<br>
-<img src="./assets/icons/nextdotjs.svg" width="16" height="16" alt="">&#8288;&nbsp;Next.js &nbsp;·&nbsp; <img src="./assets/icons/react.svg" width="16" height="16" alt="">&#8288;&nbsp;React &nbsp;·&nbsp; <img src="./assets/icons/tailwindcss.svg" width="16" height="16" alt="">&#8288;&nbsp;Tailwind&nbsp;CSS &nbsp;·&nbsp; <img src="./assets/icons/git.svg" width="16" height="16" alt="">&#8288;&nbsp;Git &nbsp;·&nbsp; <img src="./assets/icons/github.svg" width="16" height="16" alt="">&#8288;&nbsp;GitHub
+<p>
+<strong>Web & tooling</strong><br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/nextdotjs-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/nextdotjs-light.svg"><img src="./assets/badges/nextdotjs-dark.svg" height="32" alt="Next.js"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/react-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/react-light.svg"><img src="./assets/badges/react-dark.svg" height="32" alt="React"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/tailwindcss-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/tailwindcss-light.svg"><img src="./assets/badges/tailwindcss-dark.svg" height="32" alt="Tailwind CSS"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/git-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/git-light.svg"><img src="./assets/badges/git-dark.svg" height="32" alt="Git"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badges/github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badges/github-light.svg"><img src="./assets/badges/github-dark.svg" height="32" alt="GitHub"></picture>
+</p>
 
 <br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/github-statistics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/github-statistics-light.svg"><img alt="GitHub Statistics" src="./assets/headings/github-statistics-dark.svg" height="30"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/github-statistics-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/github-statistics-light.svg"><img alt="GitHub Statistics" src="./assets/headings/github-statistics-dark.svg" height="32"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg">
@@ -55,7 +93,7 @@
 
 <br>
 
-## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/contribution-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/contribution-activity-light.svg"><img alt="Contribution Activity" src="./assets/headings/contribution-activity-dark.svg" height="30"></picture>
+## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/headings/contribution-activity-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/headings/contribution-activity-light.svg"><img alt="Contribution Activity" src="./assets/headings/contribution-activity-dark.svg" height="32"></picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
