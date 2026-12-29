@@ -205,8 +205,11 @@ def count_source_lines(login: str, name: str, branch: str, oid: str,
             commit = _run(git + ["-c", "user.name=Profile dashboard", "-c",
                                 "user.email=dashboard@example.invalid", "commit-tree", tree,
                                 "-m", "Source tree for Linguist"], cwd=repo).strip()
+        # Rugged requires the container user to own the mounted Git checkout.
+        owner = repo.stat()
         raw = _run(["docker", "run", "--rm", "--platform", "linux/amd64", "--network", "none",
-                    "--read-only", "--mount", f"type=bind,source={repo},target=/source,readonly",
+                    "--user", f"{owner.st_uid}:{owner.st_gid}", "--read-only",
+                    "--mount", f"type=bind,source={repo},target=/source,readonly",
                     "--workdir", "/source", LINGUIST_IMAGE, "github-linguist",
                     "--rev", commit, "--breakdown", "--json"])
         inventory = json.loads(raw)
