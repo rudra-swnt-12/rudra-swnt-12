@@ -14,18 +14,22 @@ import random
 import tempfile
 import time
 from dataclasses import dataclass
+from functools import partial
 from datetime import date, datetime, timedelta, timezone
 from math import ceil
 from pathlib import Path
 from typing import Callable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import quote
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
+
+from language_sources import SourceCount, count_source_lines, environment_roots, prepare_cloc
 
 ROOT = Path(__file__).resolve().parents[1]
 WIDTH = 600
@@ -78,6 +82,7 @@ query Repositories($login: String!, $cursor: String) {
       pageInfo { hasNextPage endCursor }
       nodes {
         name stargazerCount
+        defaultBranchRef { name target { oid } }
         languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
           pageInfo { hasNextPage endCursor }
           edges { size node { name } }
@@ -107,14 +112,18 @@ def github_query(token: str, query: str, variables: dict) -> dict:
                       headers={"Authorization": f"Bearer {token}",
                                "Content-Type": "application/json",
                                "User-Agent": "profile-dashboard"})
+    payload = github_json(request)
+    if payload.get("errors") or not payload.get("data"):
+        raise RuntimeError("GitHub GraphQL returned errors; assets were not updated: "
+                           + json.dumps(payload.get("errors", []))[:1000])
+    return payload["data"]
+
+
+def github_json(request: Request) -> dict:
     for attempt in range(3):
         try:
             with urlopen(request, timeout=45) as response:
-                payload = json.load(response)
-            if payload.get("errors") or not payload.get("data"):
-                raise RuntimeError("GitHub GraphQL returned errors; assets were not updated: "
-                                   + json.dumps(payload.get("errors", []))[:1000])
-            return payload["data"]
+                return json.load(response)
         except HTTPError as exc:
             if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
                 raise RuntimeError(f"GitHub API HTTP {exc.code}") from exc
@@ -123,6 +132,15 @@ def github_query(token: str, query: str, variables: dict) -> dict:
                 raise RuntimeError("GitHub API connection failed") from exc
         time.sleep(2 ** attempt)
     raise RuntimeError("GitHub API unavailable")
+
+
+def github_tree(token: str, login: str, name: str, oid: str) -> dict:
+    repo_path = "/".join(quote(part, safe="") for part in (login, name))
+    return github_json(Request(
+        f"https://api.github.com/repos/{repo_path}/git/trees/{quote(oid, safe='')}?recursive=1",
+        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                 "User-Agent": "profile-dashboard"},
+    ))
 
 
 @dataclass(frozen=True)
@@ -191,7 +209,9 @@ def parse_calendar(calendar: dict, start: date, end: date) -> tuple[dict, dict]:
 
 
 def fetch_snapshot(login: str, token: str, query: Callable | None = None,
-                   now: datetime | None = None) -> Snapshot:
+                   now: datetime | None = None, *,
+                   tree_query: Callable = github_tree, classify: Callable | None = None,
+                   language_audit: list[dict] | None = None) -> Snapshot:
     run = query or (lambda q, v: github_query(token, q, v))
     now = now or datetime.now(timezone.utc)
     end = now.date()
@@ -203,6 +223,20 @@ def fetch_snapshot(login: str, token: str, query: Callable | None = None,
         raise ValueError("GitHub user was not found")
     contributions = profile["contributionsCollection"]
     days, levels = parse_calendar(contributions["contributionCalendar"], start, end)
+    if classify is not None:
+        stars, languages = repository_totals(login, token, run, tree_query, classify, language_audit)
+    else:
+        with tempfile.TemporaryDirectory(prefix="profile-cloc-") as tmp:
+            counter = partial(count_source_lines, cloc=prepare_cloc(Path(tmp)))
+            stars, languages = repository_totals(login, token, run, tree_query, counter, language_audit)
+    return Snapshot(start, end, days, levels, stars,
+                    contributions["totalCommitContributions"],
+                    profile["pullRequests"]["totalCount"], profile["merged"]["totalCount"],
+                    profile["issues"]["totalCount"], profile["repositoriesContributedTo"]["totalCount"],
+                    languages)
+
+
+def repository_totals(login, token, run, tree_query, classify, language_audit):
     stars = 0
     languages: dict[str, int] = {}
     cursor = None
@@ -212,8 +246,11 @@ def fetch_snapshot(login: str, token: str, query: Callable | None = None,
         for repo in result["nodes"]:
             stars += repo["stargazerCount"]
             # The auto-generated profile repo should not inflate language usage.
-            if repo["name"].lower() == login.lower():
+            name = repo["name"]
+            if name.lower() == login.lower():
                 continue
+            default = repo["defaultBranchRef"]
+            reported: dict[str, int] = {}
             connection = repo["languages"]
             lang_cursors = set()
             while True:
@@ -221,8 +258,9 @@ def fetch_snapshot(login: str, token: str, query: Callable | None = None,
                     size = int(edge["size"])
                     if size < 0:
                         raise ValueError("Invalid language size")
-                    name = edge["node"]["name"]
-                    languages[name] = languages.get(name, 0) + size
+                    language = edge["node"]["name"]
+                    if size:
+                        reported[language] = reported.get(language, 0) + size
                 if not connection["pageInfo"]["hasNextPage"]:
                     break
                 next_cursor = connection["pageInfo"]["endCursor"]
@@ -231,17 +269,43 @@ def fetch_snapshot(login: str, token: str, query: Callable | None = None,
                 lang_cursors.add(next_cursor)
                 connection = run(LANGUAGES_QUERY, {"login": login, "repo": repo["name"],
                                                    "cursor": next_cursor})["repository"]["languages"]
+            excluded: list[str] = []
+            excluded_counts = {}
+            counts = SourceCount()
+            if default:
+                branch = default["name"]
+                oid = default["target"]["oid"]
+                tree = tree_query(token, login, name, oid)
+                excluded = environment_roots(tree)
+                if language_audit is not None:
+                    excluded_counts = {
+                        path: sum(node["type"] == "blob" and node["path"].startswith(path + "/")
+                                  for node in tree["tree"])
+                        for path in excluded
+                    }
+                counts = classify(login, name, branch, oid, excluded)
+            for language, lines in counts.lines.items():
+                if lines:
+                    languages[language] = languages.get(language, 0) + lines
+            if language_audit is not None:
+                language_audit.append({
+                    "repository": f"{login}/{name}",
+                    "default_branch": default["name"] if default else None,
+                    "commit": default["target"]["oid"] if default else None,
+                    "environment_paths": excluded_counts,
+                    "reported_bytes": reported,
+                    "previous_clean_bytes": counts.linguist_bytes if excluded else reported,
+                    "source_lines": counts.lines,
+                    "notebooks": counts.notebooks,
+                    "excluded_files": counts.excluded_files,
+                })
         if not result["pageInfo"]["hasNextPage"]:
             break
         cursor = result["pageInfo"]["endCursor"]
         if not cursor or cursor in seen:
             raise ValueError("Repository pagination stalled")
         seen.add(cursor)
-    return Snapshot(start, end, days, levels, stars,
-                    contributions["totalCommitContributions"],
-                    profile["pullRequests"]["totalCount"], profile["merged"]["totalCount"],
-                    profile["issues"]["totalCount"], profile["repositoriesContributedTo"]["totalCount"],
-                    languages)
+    return stars, languages
 
 
 def demo_snapshot(end: date) -> Snapshot:
@@ -340,15 +404,23 @@ def display_number(value: int | None) -> str:
     return "—" if value is None else f"{value:,}"
 
 
-def language_rows(languages: dict[str, int], max_items=6) -> list[tuple[str, float]]:
-    cleaned = sorted(((name, size) for name, size in languages.items() if size > 0),
-                     key=lambda pair: (-pair[1], pair[0]))
-    total = sum(v for _, v in cleaned)
+VISIBLE_LANGUAGES = 6
+
+
+def language_rows(languages: dict[str, int], max_languages=VISIBLE_LANGUAGES) -> list[tuple[str, int]]:
+    ranked = sorted(((name, size) for name, size in languages.items() if size > 0),
+                    key=lambda pair: (-pair[1], pair[0]))
+    if len(ranked) > max_languages:
+        ranked = ranked[:max_languages] + [("Other", sum(v for _, v in ranked[max_languages:]))]
+    return ranked
+
+
+def rounded_language_percentages(rows: list[tuple[str, int]]) -> list[int]:
+    """Round each share independently to tenths using all source lines."""
+    total = sum(size for _, size in rows)
     if not total:
         return []
-    if len(cleaned) > max_items:
-        cleaned = cleaned[:max_items - 1] + [("Other", sum(v for _, v in cleaned[max_items - 1:]))]
-    return [(name, size / total * 100) for name, size in cleaned]
+    return [(size * 1000 + total // 2) // total for _, size in rows]
 
 
 def mode_tag(snap: Snapshot) -> str:
@@ -389,6 +461,9 @@ def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
     content_width = heatmap_layout(snap.end, canvas_width).right
     legend_column = (content_width - 16) / 2
     rows = language_rows(snap.languages)
+    tenths = rounded_language_percentages(rows)
+    visible = list(zip(rows, tenths))[:VISIBLE_LANGUAGES]
+    total_lines = sum(lines for _, lines in rows)
     metrics = [
         ("Stars earned", snap.stars, "Public owned repos"),
         ("Commits", snap.commits, "Last 365 days"),
@@ -401,8 +476,10 @@ def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
         f"{name}: {display_number(value)} ({context})" for name, value, context in metrics
     )
     if rows:
-        desc += "; Languages: " + ", ".join(f"{name} {pct:.1f}%" for name, pct in rows)
-    legend_rows = max(1, (len(rows) + 1) // 2)
+        desc += "; Languages: " + ", ".join(f"{name} {value / 10:.1f}%" for (name, _), value in visible)
+        if len(rows) > VISIBLE_LANGUAGES:
+            desc += f"; Unlabelled remainder: {tenths[-1] / 10:.1f}%"
+    legend_rows = max(1, (len(visible) + 1) // 2)
     legend_height = 28 + (legend_rows - 1) * 31
     content_height = 341 + legend_height
     status = f"Through {snap.end.isoformat()} UTC" if snap.mode == "live" else mode_tag(snap)
@@ -426,19 +503,21 @@ def stats_card(theme, font, snap: Snapshot, *, canvas_width=WIDTH) -> str:
 
     s.line(0, 220, round(content_width, 3), 220)
     s.label(0, 262, "Languages", 20, weight=600)
-    s.label(0, 284, "Bytes in public, owned non-forks (excluding this profile)", 16, theme["muted"])
+    s.label(0, 284, "Source lines of code across owned public repositories", 16, theme["muted"])
     palette = [theme["accent"], "#C36A1B", "#F0BC71", "#7D8DA8", "#A1AEC1", "#6C7786"]
     if rows:
         x = 0
-        for i, (name, pct) in enumerate(rows):
-            right = content_width if i == len(rows) - 1 else x + content_width * pct / 100
-            s.rect(round(x, 3), 302, round(right - x, 3), 9, palette[i])
+        for i, (_, lines) in enumerate(rows):
+            right = content_width if i == len(rows) - 1 else x + content_width * lines / total_lines
+            color = palette[i] if i < VISIBLE_LANGUAGES else theme["border"]
+            s.rect(round(x, 3), 302, round(right - x, 3), 9, color)
             x = right
+        for i, ((name, _), value) in enumerate(visible):
             lx, ly = (i % 2) * (legend_column + 16), 336 + (i // 2) * 31
             s.rect(round(lx, 3), ly - 11, 11, 11, palette[i], 2)
             shortened = name if len(name) <= 21 else name[:18] + "..."
             s.label(lx + 20, ly, shortened, 17)
-            s.label(lx + legend_column, ly, f"{pct:.1f}%", 17, theme["muted"], 400, "right")
+            s.label(lx + legend_column, ly, f"{value / 10:.1f}%", 17, theme["muted"], 400, "right")
     else:
         s.label(0, 332, "No language data available.", 17, theme["muted"])
     s.label(0, status_y, status, 15, theme["muted"])
@@ -587,10 +666,15 @@ def main():
     parser.add_argument("--login", default=os.environ.get("GITHUB_REPOSITORY_OWNER", "rudra-swnt-12"))
     parser.add_argument("--out", type=Path, default=ROOT/"assets")
     parser.add_argument("--font", type=Path, default=ROOT/"assets/fonts/FiraCode.ttf")
+    parser.add_argument("--language-audit", type=Path,
+                        help="Write public per-repository source lines, notebook counts, and exclusions as JSON")
     special = parser.add_mutually_exclusive_group()
     special.add_argument("--demo", action="store_true")
     special.add_argument("--placeholder", action="store_true")
     args = parser.parse_args()
+    if args.language_audit and (args.demo or args.placeholder):
+        parser.error("--language-audit requires a live run")
+    audit = [] if args.language_audit else None
     today = datetime.now(timezone.utc).date()
     if args.demo:
         snap = demo_snapshot(today)
@@ -600,8 +684,12 @@ def main():
         token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         if not token:
             parser.error("GITHUB_TOKEN is required in live mode; use --demo for offline previews")
-        snap = fetch_snapshot(args.login, token)
+        snap = fetch_snapshot(args.login, token, language_audit=audit)
     paths = render_assets(snap, args.out, args.font)
+    if args.language_audit:
+        args.language_audit.write_text(json.dumps({
+            "as_of": snap.end.isoformat(), "repositories": audit, "source_lines": snap.languages,
+        }, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(paths)} SVGs ({snap.mode}).")
 
 

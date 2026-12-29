@@ -7,6 +7,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
 spec = importlib.util.spec_from_file_location("generate_profile", ROOT/"scripts/generate_profile.py")
 gp = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = gp
@@ -29,11 +30,17 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(gp.streaks({start:1},start,start), (1,1))
 
     def test_language_rows_rest_bucket(self):
-        result = gp.language_rows({f"Lang{i}": 9-i for i in range(9)}, 6)
-        self.assertEqual(len(result), 6)
-        self.assertEqual(result[-1][0], "Other")
-        self.assertAlmostEqual(sum(pct for _,pct in result), 100)
+        result = gp.language_rows({f"Lang{i}": 9-i for i in range(9)})
+        self.assertEqual(len(result), 7)
+        self.assertEqual(result[-1], ("Other", 6))
+        self.assertEqual(gp.rounded_language_percentages(result)[0], 200)
+        self.assertEqual(gp.rounded_language_percentages(result)[-1], 133)
         self.assertEqual(gp.language_rows({"Unused":0}), [])
+
+    def test_language_rounding_does_not_redistribute_tenths(self):
+        rows = gp.language_rows({"Z": 1, "A": 1, "B": 1})
+        self.assertEqual(rows, [("A", 1), ("B", 1), ("Z", 1)])
+        self.assertEqual(gp.rounded_language_percentages(rows), [333, 333, 333])
 
     def calendar(self, start, end):
         days = [{"date": d.isoformat(), "contributionCount": int(d==end),
@@ -60,6 +67,12 @@ class TestMetrics(unittest.TestCase):
         start=end-timedelta(days=364)
         calendar=self.calendar(start,end)
         cursor_calls=[]
+        trees=[]
+        def tree_query(token, login, name, oid):
+            trees.append((name, oid))
+            return {"truncated": False, "tree": []}
+        def default_branch(oid):
+            return {"name": "main", "target":{"oid":oid}}
         def conn(edges, next_page=False, cursor=None):
             return {"edges":[{"node":{"name":n},"size":v} for n,v in edges],
                     "pageInfo":{"hasNextPage":next_page,"endCursor":cursor}}
@@ -74,16 +87,20 @@ class TestMetrics(unittest.TestCase):
                 cursor_calls.append(("repo",v["cursor"]))
                 if v["cursor"] is None:
                     nodes=[{"name":"sample","stargazerCount":1,"languages":conn([("SVG",1000)])},
-                           {"name":"prism","stargazerCount":5,
+                           {"name":"prism","stargazerCount":5,"defaultBranchRef":default_branch("abc"),
                             "languages":conn([("Python",75)],True,"more-lang")}]
                     return {"user":{"repositories":{"nodes":nodes,"pageInfo":{"hasNextPage":True,"endCursor":"page2"}}}}
-                return {"user":{"repositories":{"nodes":[{"name":"orion","stargazerCount":2,
+                return {"user":{"repositories":{"nodes":[{"name":"orion","stargazerCount":2,"defaultBranchRef":default_branch("def"),
                     "languages":conn([("Python",5),("TypeScript",5)])}],"pageInfo":{"hasNextPage":False,"endCursor":None}}}}
             if q==gp.LANGUAGES_QUERY:
                 cursor_calls.append(("language",v["cursor"]))
                 return {"repository":{"languages":conn([("C++",15)])}}
             self.fail("unexpected query")
-        stats=gp.fetch_snapshot("sample","unused",query,datetime(2026,12,25,12,tzinfo=timezone.utc))
+        stats=gp.fetch_snapshot("sample","unused",query,datetime(2026,12,25,12,tzinfo=timezone.utc),
+                                tree_query=tree_query, classify=lambda login, name, branch, oid, excluded:
+                                gp.SourceCount(lines={"Python": 75, "C++": 15} if name == "prism"
+                                               else {"Python": 5, "TypeScript": 5}))
+        self.assertEqual(trees, [("prism", "abc"), ("orion", "def")])
         self.assertEqual(stats.stars,8)
         self.assertEqual(stats.merged,4)
         self.assertEqual(stats.commits,9)
@@ -91,8 +108,63 @@ class TestMetrics(unittest.TestCase):
         self.assertEqual(stats.total,1)
         self.assertEqual(cursor_calls,[("repo",None),("language","more-lang"),("repo","page2")])
 
+        def found_environment(token, login, name, oid):
+            paths = ["venv/conda-meta/history"] if name == "prism" else []
+            return {"truncated": False, "tree": [{"type": "blob", "path": path} for path in paths]}
+
+        def clean(login, name, branch, oid, paths):
+            if name == "prism":
+                self.assertEqual((login, name, branch, oid, paths),
+                                 ("sample", "prism", "main", "abc", ["venv"]))
+                return gp.SourceCount(lines={"Python": 7}, linguist_bytes={"Python": 30})
+            expected = ("sample", "orion", "main", "def", [])
+            self.assertEqual((login, name, branch, oid, paths), expected)
+            return gp.SourceCount(lines={"Python": 5, "TypeScript": 5})
+
+        audit = []
+        corrected = gp.fetch_snapshot("sample", "unused", query, datetime(2026, 12, 25, 12, tzinfo=timezone.utc),
+                                      tree_query=found_environment, classify=clean, language_audit=audit)
+        self.assertEqual(corrected.languages, {"Python": 12, "TypeScript": 5})
+        self.assertEqual(corrected.stars, stats.stars)
+        self.assertEqual(corrected.total, stats.total)
+        self.assertEqual(audit[0]["reported_bytes"], {"Python": 75, "C++": 15})
+        self.assertEqual(audit[0]["source_lines"], {"Python": 7})
+        self.assertEqual(audit[0]["previous_clean_bytes"], {"Python": 30})
+        self.assertNotIn("sample/sample", [repo["repository"] for repo in audit])
+
+
 
 class TestRendering(unittest.TestCase):
+    def test_six_visible_languages_keep_the_full_sloc_denominator(self):
+        from dataclasses import replace
+        namespace = {"svg": "http://www.w3.org/2000/svg"}
+        font = gp.Typeface(ROOT / "assets/fonts/FiraCode.ttf")
+        counts = {f"Language {i + 1}": (10 - i) * 1000 for i in range(10)}
+        snap = replace(gp.demo_snapshot(date(2026, 12, 29)), languages=counts)
+        for width in (gp.WIDTH, gp.EXTENDED_CONTRIBUTION_WIDTH):
+            svg = ElementTree.fromstring(gp.stats_card(gp.THEMES["dark"], font, snap, canvas_width=width))
+            rects = svg.findall("svg:rect", namespace)
+            bar = [element for element in rects if element.get("y") == "302"]
+            swatches = [element for element in rects if element.get("height") == "11"]
+            self.assertEqual(len(bar), 7)
+            self.assertEqual(len(swatches), 6)
+            self.assertEqual(sorted(float(rect.get("y")) for rect in swatches),
+                             [325, 325, 356, 356, 387, 387])
+            self.assertEqual(bar[-1].get("fill"), gp.THEMES["dark"]["border"])
+            desc = svg.find("svg:desc", namespace).text
+            self.assertIn("Language 1 18.2%", desc)
+            self.assertIn("Unlabelled remainder: 18.2%", desc)
+            self.assertNotIn("Language 7 ", desc)
+            self.assertNotIn("Other ", desc)
+            edge = float(bar[-1].get("x")) + float(bar[-1].get("width"))
+            self.assertAlmostEqual(float(bar[0].get("width")) / edge, 10000 / sum(counts.values()), places=5)
+            self.assertAlmostEqual(float(bar[-1].get("width")) / edge,
+                                   10000 / sum(counts.values()), places=5)
+            six_only = replace(snap, languages=dict(list(counts.items())[:6]))
+            six_svg = ElementTree.fromstring(gp.stats_card(
+                gp.THEMES["dark"], font, six_only, canvas_width=width))
+            self.assertEqual(svg.get("height"), six_svg.get("height"))
+
     def test_demo_and_placeholder_xml_and_internal_references(self):
         font=ROOT/"assets/fonts/FiraCode.ttf"
         day=date(2026,12,25)

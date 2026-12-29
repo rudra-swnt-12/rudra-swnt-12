@@ -33,8 +33,21 @@ cards are the authoritative values.
 - Opened/merged pull requests and issues are visible-user totals.
 - Contributed repositories are GitHub's recent external contribution count.
 - Stars are summed across publicly owned, non-fork repositories.
-- Language distribution is based on bytes in publicly owned, non-fork repositories
-  with the profile repository excluded, not programming proficiency.
+- Languages are ranked by total physical source lines across public, owned,
+  non-fork default branches, with the profile repository excluded. The pinned
+  official Linguist container selects source files, including repository
+  attributes, after tracked Python and Conda environments are removed from
+  temporary checkouts. Pinned cloc v2.12 counts physical code lines after
+  excluding blank and comment lines and documentation or data-only config
+  formats, even when a repository override admits them. Notebook code cells are counted separately
+  by their declared language, with outputs and Markdown excluded. The chart
+  shows up to six languages. The bar uses exact SLOC shares and a neutral
+  segment for the unlisted remainder. Legend values are rounded to tenths
+  against the full source total, so the listed values can sum to less than 100%.
+- Live language counting uses Docker, Git and Perl. These tools are available
+  on the Ubuntu Actions runner. The generator verifies the downloaded cloc
+  script checksum. Pass `--language-audit /tmp/language-audit.json` to record
+  public repository totals, notebook lines, and exclusions locally.
 - Private numbers may be missing; the regular workflow uses only the repository's
   scoped token. Scheduled executions can be delayed or disabled by GitHub.
 
